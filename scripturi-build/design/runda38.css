@@ -1,0 +1,29 @@
+/* Runda 38. Prefix: r38-.
+   1. Coperta: fresca nu se mai mărește încet (fără efectul Ken Burns).
+   2. Zidurile lui Teodosie: fotografia pornește de la marginea din stânga a ecranului, fără fâșia goală.
+   3. Atlas: „Ce trebuie să reții” coboară, la nivelul textului din stânga.
+   4. „Drumul hunilor”: textul etapei intră mai lin (vezi și runda38.js pentru hartă). */
+
+/* ---------- 1 ---------- */
+html body #page-acasa #acasa .hero-img { animation: none !important; scale: 1 !important; transform: none !important; }
+
+/* ---------- 2 ---------- */
+@media (min-width: 1024px) {
+  html body #page-acasa #sec-migratie .sr-row.r17-big.r34-bg { --X: calc((100vw - 100%) / 2) !important; }
+  html body #page-acasa #sec-migratie .r34-bg .sr-fig figcaption { left: calc((100vw - 1120px) / 2) !important; }
+}
+
+/* ---------- 3 ---------- */
+@media (min-width: 1024px) {
+  html body #page-acasa #sec-atlas .r2-head.r3-alt > .ah-r-key { grid-row: 3 !important; align-self: end !important; margin: 0 !important; }
+}
+
+/* ---------- 4 ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html body #sec-drum .sc-panel.sc-in > * { animation: r38-in 560ms cubic-bezier(.22, 1, .36, 1) both !important; }
+  html body #sec-drum .sc-panel.sc-in > :nth-child(n+3) { animation-delay: 60ms !important; }
+  html body #sec-drum .sc-panel.sc-in > :nth-child(n+4) { animation-delay: 120ms !important; }
+  html body #sec-drum .sc-panel.sc-in > :nth-child(n+5) { animation-delay: 170ms !important; }
+  html body #sec-drum :is(.sc-mk, .sc-label, .sc-here) { transition: opacity 420ms ease, background-color 420ms ease !important; }
+}
+@keyframes r38-in { from { opacity: 0; transform: translate3d(0, var(--sc-dy, 12px), 0); filter: blur(2px); } to { opacity: 1; transform: none; filter: none; } }
