@@ -1,0 +1,27 @@
+/* Runda 32: „Mit sau adevăr?” și derularea. Prefix: r32-.
+   1. Fără paragraful de sub titlul capitolului („7 mituri verificate…”).
+   2. Derulare normală pe toată pagina: fără oprirea pe pagini (scroll-snap).
+   3. Imaginile de pe orbită fără ramele subțiri; rămâne doar umbra.
+   4. La hover, imaginea se mărește puțin înainte de click. (Praful care urmărea cursorul e scos din runda27.js.) */
+
+/* ---------- 1 ---------- */
+html body #page-acasa #sec-curiozitati .r10-lead { display: none !important; }
+
+/* ---------- 2 ---------- */
+html.r14-on:has(#page-acasa.active), html { scroll-snap-type: none !important; }
+
+/* ---------- 3 ---------- */
+html body #page-acasa .r10-it.r10-it {
+  border: 0 !important;
+  box-shadow: 0 26px 34px -18px rgba(60, 35, 15, .5), 0 8px 12px -8px rgba(60, 35, 15, .35) !important;
+}
+html body #page-acasa .r10-it.r10-it[aria-expanded="true"] {
+  box-shadow: 0 0 0 3px #9a3f24, 0 26px 34px -18px rgba(60, 35, 15, .5) !important;
+}
+html body #page-acasa #sec-curiozitati > .pr-dust { display: none !important; }
+
+/* ---------- 4 ---------- */
+html body #page-acasa .r10-it.r10-it { transition: scale 220ms cubic-bezier(.22, 1, .36, 1), box-shadow 220ms ease, opacity 220ms ease !important; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html body #page-acasa .r10-it.r10-it:is(:hover, :focus-visible) { scale: 1.1 !important; }
+}

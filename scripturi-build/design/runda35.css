@@ -1,0 +1,26 @@
+/* Runda 35: Atlasul. Prefix: r35-.
+   1. Trimiterea spre Atlas (în „Marea Migrație”): fără placă și fără ramă; „Atlasul Migrației” mare, în EB Garamond,
+      nu cu majuscule spațiate; fără rândul de surse de dedesubt.
+   2. Capul capitolului 04: „04” și titlul pe un rând întreg, în stânga; dedesubt textul în stânga și „Ce trebuie să reții” în dreapta;
+      fără „Drumurile, pe hartă”. */
+
+/* ---------- 1 ---------- */
+html body #page-acasa .r25-side .to-atlas.to-atlas { padding: 0 !important; background: none !important; box-shadow: none !important; border: 0 !important; }
+html body #page-acasa .r25-side .to-atlas.to-atlas::before {
+  content: "Atlasul Migrației"; margin: 0 0 14px; font: 600 clamp(34px, 3.4vw, 48px)/1.05 'EB Garamond', Georgia, serif;
+  letter-spacing: -.01em; text-transform: none; color: #221911;
+}
+html body #page-acasa .r25-side .section-sources { display: none !important; }
+
+/* ---------- 2 ---------- */
+html body #page-acasa #sec-atlas .r2-head .r6-span > i { display: none !important; }
+@media (min-width: 1024px) {
+  html body #page-acasa #sec-atlas .r2-head.r3-alt {
+    display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; column-gap: 72px !important; row-gap: 0 !important; align-items: start !important;
+  }
+  html body #page-acasa #sec-atlas .r2-head.r3-alt > .r2-head-l { display: contents !important; }
+  html body #page-acasa #sec-atlas .r2-head.r3-alt .chapter-mark { grid-column: 1 / -1 !important; grid-row: 1 !important; justify-self: start; margin: 0 0 24px !important; }
+  html body #page-acasa #sec-atlas .r2-head.r3-alt .r6-span { grid-column: 1 !important; grid-row: 2 !important; margin: 0 !important; }
+  html body #page-acasa #sec-atlas .r2-head.r3-alt .sec-sub { grid-column: 1 !important; grid-row: 3 !important; margin: 14px 0 0 !important; max-width: none !important; }
+  html body #page-acasa #sec-atlas .r2-head.r3-alt > .ah-r-key { grid-column: 2 !important; grid-row: 2 / span 2 !important; margin: 0 !important; align-self: start !important; transform: none !important; }
+}
