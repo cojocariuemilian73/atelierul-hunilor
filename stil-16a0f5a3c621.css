@@ -8521,6 +8521,15 @@ html body #site-nav.r26-over .about-trigger, html body #site-nav.r26-over .about
 html body #site-nav .about-trigger .nav-long { font: inherit !important; }
 html body #site-nav .about-trigger, html body #site-nav .about-trigger .nav-long { font-weight: 600 !important; font-size: 14px !important; font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif !important; }
 
+/* ---------- runda 26c: „MIGRAȚIE” lizibil la orice mărime de ecran ----------
+   cât de mult acoperă călăreții depinde de ecran (pe monitoare late acopereau jumătate din cuvânt). Acum titlul stă deasupra
+   prim-planului, iar doar baza literelor din „MIGRAȚIE” se stinge treptat: coifurile se văd prin ea, cuvântul rămâne întreg */
+html body #page-acasa #acasa .title { z-index: 4 !important; }
+html body #page-acasa #acasa .title .hero-title-main .fw:last-child {
+  -webkit-mask-image: linear-gradient(180deg, #000 0, #000 58%, rgba(0, 0, 0, .3) 100%);
+  mask-image: linear-gradient(180deg, #000 0, #000 58%, rgba(0, 0, 0, .3) 100%);
+}
+
 
 /* Runda 27. Prefix: r27-.
    1. Sulurile: la trecere nu se mai văd două texte suprapuse. Sulurile laterale arată doar hârtia, tijele și numele;
