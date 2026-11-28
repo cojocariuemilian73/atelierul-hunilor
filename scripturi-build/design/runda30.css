@@ -1,0 +1,31 @@
+/* Runda 30: sulurile izvoarelor. Prefix: r30-.
+   1. Sulurile din laterale arată textul, dar estompat (blur), ca să se vadă că e ceva scris acolo.
+   2. Trecerea: sulul care vine în față trece deasupra imediat; textul celui care pleacă se estompează pe loc,
+      iar textul celui nou se limpezește după ce s-a așezat. Nu mai rămân două texte clare suprapuse.
+   3. Săgețile fără inelele subțiri din interior; fără contorul „02 / 05”. */
+
+/* ---------- 1. textul de pe sulurile laterale: vizibil, dar estompat ---------- */
+html body #page-acasa .si-wrap.r9-car .si-grid > .si.si:not([data-pos="0"]) > :not(.r24-paper, .si-head) { opacity: .5 !important; filter: blur(2.4px); }
+html body #page-acasa .si-wrap.r9-car .si-grid > .si.si:not([data-pos="0"]) > .si-head { opacity: .6 !important; filter: blur(1.6px); }
+html body #page-acasa .si-wrap.r9-car .si-grid > .si.si[data-pos="0"] > :not(.r24-paper) { opacity: 1 !important; filter: none; }
+
+/* ---------- 2. trecerea ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html body #page-acasa .si-wrap.r9-car .si-grid > .si.si {
+    transition: transform 850ms cubic-bezier(.65, 0, .35, 1), opacity 500ms ease, z-index 0s linear 0s, visibility 0s linear 0s !important;
+  }
+  html body #page-acasa .si-wrap.r9-car .si-grid > .si.si:is([data-pos="far-l"], [data-pos="far-r"]) {
+    transition: transform 850ms cubic-bezier(.65, 0, .35, 1), opacity 450ms ease, z-index 0s linear 0s, visibility 0s linear 450ms !important;
+  }
+  /* cel care pleacă: textul se estompează imediat */
+  html body #page-acasa .si-wrap.r9-car .si-grid > .si.si:not([data-pos="0"]) > :not(.r24-paper) { transition: opacity 220ms ease, filter 220ms ease !important; }
+  /* cel care vine: textul se limpezește după ce sulul s-a așezat în față */
+  html body #page-acasa .si-wrap.r9-car .si-grid > .si.si[data-pos="0"] > :not(.r24-paper) { transition: opacity 420ms ease 520ms, filter 420ms ease 520ms !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body #page-acasa .si-wrap.r9-car .si-grid > .si.si, html body #page-acasa .si-wrap.r9-car .si-grid > .si.si > * { transition: none !important; }
+}
+
+/* ---------- 3. comenzile ---------- */
+html body #page-acasa .r9-arrow.r9-arrow { box-shadow: none !important; border: 0 !important; }
+html body #page-acasa .r24-count { display: none !important; }

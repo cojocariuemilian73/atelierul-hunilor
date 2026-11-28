@@ -1,0 +1,18 @@
+/* Runda 37. Prefix: r37-.
+   1. Citatul lui Iordanes vine după rândul despre sfârșitul hegemoniei (vezi runda37.js).
+   2. „Joacă acum”: fără liniile subțiri din interior; la hover se mărește doar butonul, nu tot cardul.
+   3. Fără eticheta „Jocul” de deasupra titlului. */
+
+/* ---------- 1 ---------- */
+html body #page-acasa #sec-personalitati .r37-pq { margin: 72px auto 24px !important; }
+
+/* ---------- 2 ---------- */
+html body #page-acasa .cta-card .cta-btn.cta-btn { box-shadow: none !important; border: 0 !important; transition: scale 220ms cubic-bezier(.22, 1, .36, 1), background-color 200ms ease !important; }
+html body #page-acasa .cta-card .cta-btn.cta-btn:focus-visible { outline: 2px solid #9a3f24 !important; outline-offset: 3px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html body .cta-card.cta-card:is(:hover, :focus-within) { scale: none !important; }
+  html body #page-acasa .cta-card .cta-btn.cta-btn:is(:hover, :focus-visible) { scale: 1.06; }
+}
+
+/* ---------- 3 ---------- */
+html body #page-acasa .cta-card .kicker { display: none !important; }

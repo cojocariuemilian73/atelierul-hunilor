@@ -1,0 +1,48 @@
+/* Runda 34: zidurile lui Teodosie ca fundal. Prefix: r34-.
+   1. Fotografia zidurilor devine fundalul întregului rând; spre dreapta se topește în pergament și acolo stă textul.
+   2. Citatul lui Ieronim urcă în dreapta, deasupra celor trei direcții (vezi runda34.js).
+   3. Fără „Presiunea a venit din trei direcții, una după alta:” și fără numerele 01 / 02 / 03. */
+
+/* ---------- 3 ---------- */
+html body #page-acasa #sec-migratie .r17-big .sr-text > p { display: none !important; }
+html body #page-acasa .r17-big .domino-list > li::before { content: none !important; display: none !important; }
+html body #page-acasa .r17-big .r34-pq { margin: 0 0 28px !important; max-width: none !important; }
+
+/* ---------- 1 + 2 ---------- */
+@media (min-width: 1024px) {
+  html body #page-acasa #sec-migratie .sr-row.r17-big.r34-bg {
+    position: relative; isolation: isolate; min-height: 720px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 520px) !important; grid-template-rows: auto 1fr !important;
+    column-gap: 56px !important; align-items: start !important; padding: 0 !important;
+  }
+  /* fotografia acoperă tot rândul */
+  html body #page-acasa #sec-migratie .r34-bg > .sr-media { position: absolute !important; inset: 0 !important; height: auto !important; align-self: stretch !important; justify-self: stretch !important; z-index: -1; margin: 0 !important; grid-area: auto !important; }
+  html body #page-acasa #sec-migratie .r34-bg .sr-fig { position: absolute !important; inset: 0 !important; height: auto !important; margin: 0 !important; }
+  html body #page-acasa #sec-migratie .r34-bg .sr-fig img {
+    position: absolute; inset: 0; width: 100% !important; height: 100% !important; aspect-ratio: auto !important;
+    object-fit: cover !important; object-position: 30% 62% !important; border-radius: 0 !important; box-shadow: none !important;
+  }
+  /* sus în stânga: umbră caldă pentru titlu; spre dreapta: pergamentul acoperă poza, ca textul să se citească */
+  html body #page-acasa #sec-migratie .r34-bg .sr-fig::after {
+    height: auto !important; inset: 0 !important; border-radius: 0 !important;
+    background:
+      linear-gradient(180deg, rgba(30, 19, 10, .78) 0, rgba(30, 19, 10, .45) 30%, rgba(30, 19, 10, 0) 55%),
+      linear-gradient(0deg, rgba(30, 19, 10, .55) 0, rgba(30, 19, 10, 0) 22%) !important;
+  }
+  /* poza se stinge spre dreapta (și puțin sus/jos) direct în fundalul paginii: fără margini, fără ramă */
+  html body #page-acasa #sec-migratie .r34-bg > .sr-media {
+    -webkit-mask-image: linear-gradient(90deg, #000 0, #000 34%, rgba(0, 0, 0, .35) 50%, transparent 62%), linear-gradient(180deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+    -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, #000 0, #000 34%, rgba(0, 0, 0, .35) 50%, transparent 62%), linear-gradient(180deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+    mask-composite: intersect;
+  }
+  html body #page-acasa #sec-migratie .r34-bg :is(.sr-fig, .sr-fig img) { border: 0 !important; outline: 0 !important; box-shadow: none !important; background: none !important; padding: 0 !important; }
+  /* legenda și sursa fotografiei: jos în stânga, pe poză */
+  html body #page-acasa #sec-migratie .r34-bg .sr-fig figcaption {
+    position: absolute; left: 48px; bottom: 24px; z-index: 2; max-width: min(46%, 520px); margin: 0 !important;
+    color: #f1e6cf !important; text-shadow: 0 1px 8px rgba(20, 12, 6, .6);
+  }
+  html body #page-acasa #sec-migratie .r34-bg .sr-fig figcaption :is(b, i, em) { color: #fff6e4 !important; }
+  html body #page-acasa #sec-migratie .r34-bg .sr-text > h3.sub-title { grid-column: 1 !important; grid-row: 1 !important; margin: 56px 48px 0 !important; }
+  html body #page-acasa #sec-migratie .r34-bg .r34-pq { grid-column: 2 !important; grid-row: 1 !important; align-self: end !important; margin: 64px 40px 32px 0 !important; }
+  html body #page-acasa #sec-migratie .r34-bg .domino-list { grid-column: 2 !important; grid-row: 2 !important; align-self: start !important; margin: 0 40px 64px 0 !important; gap: 22px !important; }
+}

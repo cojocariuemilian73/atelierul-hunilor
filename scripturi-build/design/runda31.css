@@ -1,0 +1,38 @@
+/* Runda 31: cronologia. Prefix: r31-.
+   1. Capul: titlul cu „02” mare își ia lățimea lui, textul din dreapta începe după el (nu mai intră peste).
+   2. Harta mai mare: rândul hartă + fișă se lărgește spre stânga, fișa rămâne la aceeași lățime.
+   3. Fără tipul evenimentului („Militar”, „Politic”…) în fișă.
+   4. Butoanele „înainte/apoi”: doar titlul evenimentului, centrat; se măresc puțin la hover. */
+
+/* ---------- 1 ---------- */
+/* titlul pe un rând întreg; dedesubt, pe două coloane: perioada + descrierea în stânga, „Ce trebuie să reții” în dreapta */
+@media (min-width: 1024px) {
+  html body #page-acasa #sec-cronologie .r2-head.r3-alt { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; column-gap: 72px !important; row-gap: 0 !important; }
+  html body #page-acasa #sec-cronologie .r2-head.r3-alt .chapter-mark { grid-column: 1 / -1 !important; grid-row: 1 !important; align-self: start !important; margin-bottom: 28px !important; }
+  html body #page-acasa #sec-cronologie .r2-head.r3-alt .r6-span { grid-column: 1 !important; grid-row: 2 !important; margin: 0 !important; }
+  html body #page-acasa #sec-cronologie .r2-head.r3-alt .sec-sub { grid-column: 1 !important; grid-row: 3 !important; }
+  html body #page-acasa #sec-cronologie .r2-head.r3-alt > .ah-r-key { grid-column: 2 !important; grid-row: 2 / span 2 !important; margin: 0 !important; align-self: start !important; }
+}
+
+/* ---------- 2 ---------- */
+@media (min-width: 1100px) {
+  html body #page-acasa #sec-cronologie .hx-main {
+    --X: calc((100vw - 100%) / 2 - 40px);
+    width: calc(100% + var(--X)) !important; max-width: none !important; margin-left: calc(-1 * var(--X)) !important;
+    grid-template-columns: minmax(0, 1fr) 360px !important; column-gap: 48px !important;
+  }
+}
+
+/* ---------- 3 ---------- */
+html body #page-acasa #sec-cronologie .hx-folio .hx-cat { display: none !important; }
+
+/* ---------- 4 ---------- */
+html body #page-acasa #sec-cronologie .hx-step small {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; padding: 0;
+}
+html body #page-acasa #sec-cronologie .hx-step { justify-content: center !important; text-align: center !important; gap: 10px; }
+html body #page-acasa #sec-cronologie .hx-step > span { text-align: center !important; flex: 0 1 auto; }
+html body #page-acasa #sec-cronologie .hx-step { transition: scale var(--r6-dur, 220ms) var(--r6-ease, ease), background-color 200ms ease, box-shadow 200ms ease !important; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html body #page-acasa #sec-cronologie .hx-step:is(:hover, :focus-visible) { scale: 1.04; }
+}

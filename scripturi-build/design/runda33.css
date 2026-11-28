@@ -1,0 +1,39 @@
+/* Runda 33: capul „Marea Migrație” și efectul de domino. Prefix: r33-.
+   1. Fără rândul „Efectul de domino și prețul păcii, plătit în aur”.
+   2. „03” mare, în fața titlului, ca la celelalte capitole (fără „Capitolul”).
+   3. Textul „Șocul de la 375…” stă acum în fișa efectului de domino, pe două coloane (vezi runda33.js).
+   4. Descrierile de sub ani: altă literă (EB Garamond) și cu majusculă la început. */
+
+/* ---------- 1 ---------- */
+html body #page-acasa #sec-migratie .r2-head .sec-sub { display: none !important; }
+
+/* ---------- 2 ---------- */
+html body #page-acasa .r17-ren .chapter-num::before { content: none !important; }
+html body #page-acasa .r17-ren .chapter-mark { display: flex !important; align-items: end !important; column-gap: 20px !important; }
+html body #page-acasa .r17-ren .chapter-num {
+  display: block !important; color: #a07c22 !important;
+  font: 500 calc(clamp(48px, 6vw, 96px) * 2.45)/.74 'EB Garamond', Georgia, serif !important; font-variant-numeric: lining-nums;
+  letter-spacing: -.03em !important; align-self: end !important; margin: 0 0 -.035em !important;
+}
+@media (min-width: 1024px) {
+  html body #page-acasa #sec-migratie .r2-head.r17-ren { grid-template-columns: max-content minmax(0, .95fr) minmax(0, .8fr) !important; column-gap: 48px !important; }
+}
+@media (max-width: 600px) {
+  html body #page-acasa .r17-ren :is(.sec-title, .sec-title .fw) { font-size: 40px !important; }
+  html body #page-acasa .r17-ren .chapter-num { font-size: 98px !important; }
+  html body #page-acasa .r17-ren .chapter-mark { column-gap: 14px !important; }
+}
+
+/* ---------- 3 ---------- */
+html body #page-acasa .dmn .r33-intro {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 56px;
+  max-width: none !important; margin: 22px 0 34px !important; padding: 0 !important;
+}
+html body #page-acasa .dmn .r33-intro > p { margin: 0 !important; max-width: none !important; }
+@media (max-width: 899px) {
+  html body #page-acasa .dmn .r33-intro { grid-template-columns: 1fr; row-gap: 16px; }
+}
+
+/* ---------- 4 ---------- */
+html body #page-acasa .dmn-what { display: block; font: 400 17px/1.4 'EB Garamond', Georgia, serif !important; color: #4a3a2b !important; }
+html body #page-acasa .dmn-what::first-letter { text-transform: uppercase; }

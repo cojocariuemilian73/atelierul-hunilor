@@ -17252,9 +17252,8 @@ html body #page-acasa #sec-curiozitati .pr-blob {
   }
   drum();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', drum);
-  var tries = 0;
-  function again() { if (!praf() && ++tries < 40) setTimeout(again, 250); }
-  if (document.readyState === 'complete') again(); else addEventListener('load', again);
+  // runda 32: fără praful care urmărește cursorul pe orbită
+  void praf;
 })();
 </script>
 <!-- runda27:end -->
@@ -17329,5 +17328,386 @@ html body #page-acasa .ptol-map .r11-btn.r11-btn:focus-visible { outline: 2px so
 /* Runda 29: doar CSS. */
 </script>
 <!-- runda29:end -->
+<!-- runda30:start -->
+<style id="runda30-css">
+/* Runda 30: sulurile izvoarelor. Prefix: r30-.
+   1. Sulurile din laterale arată textul, dar estompat (blur), ca să se vadă că e ceva scris acolo.
+   2. Trecerea: sulul care vine în față trece deasupra imediat; textul celui care pleacă se estompează pe loc,
+      iar textul celui nou se limpezește după ce s-a așezat. Nu mai rămân două texte clare suprapuse.
+   3. Săgețile fără inelele subțiri din interior; fără contorul „02 / 05”. */
+
+/* ---------- 1. textul de pe sulurile laterale: vizibil, dar estompat ---------- */
+html body #page-acasa .si-wrap.r9-car .si-grid > .si.si:not([data-pos="0"]) > :not(.r24-paper, .si-head) { opacity: .5 !important; filter: blur(2.4px); }
+html body #page-acasa .si-wrap.r9-car .si-grid > .si.si:not([data-pos="0"]) > .si-head { opacity: .6 !important; filter: blur(1.6px); }
+html body #page-acasa .si-wrap.r9-car .si-grid > .si.si[data-pos="0"] > :not(.r24-paper) { opacity: 1 !important; filter: none; }
+
+/* ---------- 2. trecerea ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html body #page-acasa .si-wrap.r9-car .si-grid > .si.si {
+    transition: transform 850ms cubic-bezier(.65, 0, .35, 1), opacity 500ms ease, z-index 0s linear 0s, visibility 0s linear 0s !important;
+  }
+  html body #page-acasa .si-wrap.r9-car .si-grid > .si.si:is([data-pos="far-l"], [data-pos="far-r"]) {
+    transition: transform 850ms cubic-bezier(.65, 0, .35, 1), opacity 450ms ease, z-index 0s linear 0s, visibility 0s linear 450ms !important;
+  }
+  /* cel care pleacă: textul se estompează imediat */
+  html body #page-acasa .si-wrap.r9-car .si-grid > .si.si:not([data-pos="0"]) > :not(.r24-paper) { transition: opacity 220ms ease, filter 220ms ease !important; }
+  /* cel care vine: textul se limpezește după ce sulul s-a așezat în față */
+  html body #page-acasa .si-wrap.r9-car .si-grid > .si.si[data-pos="0"] > :not(.r24-paper) { transition: opacity 420ms ease 520ms, filter 420ms ease 520ms !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body #page-acasa .si-wrap.r9-car .si-grid > .si.si, html body #page-acasa .si-wrap.r9-car .si-grid > .si.si > * { transition: none !important; }
+}
+
+/* ---------- 3. comenzile ---------- */
+html body #page-acasa .r9-arrow.r9-arrow { box-shadow: none !important; border: 0 !important; }
+html body #page-acasa .r24-count { display: none !important; }
+</style>
+<script id="runda30-js">
+/* Runda 30: doar CSS. */
+</script>
+<!-- runda30:end -->
+<!-- runda31:start -->
+<style id="runda31-css">
+/* Runda 31: cronologia. Prefix: r31-.
+   1. Capul: titlul cu „02” mare își ia lățimea lui, textul din dreapta începe după el (nu mai intră peste).
+   2. Harta mai mare: rândul hartă + fișă se lărgește spre stânga, fișa rămâne la aceeași lățime.
+   3. Fără tipul evenimentului („Militar”, „Politic”…) în fișă.
+   4. Butoanele „înainte/apoi”: doar titlul evenimentului, centrat; se măresc puțin la hover. */
+
+/* ---------- 1 ---------- */
+/* titlul pe un rând întreg; dedesubt, pe două coloane: perioada + descrierea în stânga, „Ce trebuie să reții” în dreapta */
+@media (min-width: 1024px) {
+  html body #page-acasa #sec-cronologie .r2-head.r3-alt { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; column-gap: 72px !important; row-gap: 0 !important; }
+  html body #page-acasa #sec-cronologie .r2-head.r3-alt .chapter-mark { grid-column: 1 / -1 !important; grid-row: 1 !important; align-self: start !important; margin-bottom: 28px !important; }
+  html body #page-acasa #sec-cronologie .r2-head.r3-alt .r6-span { grid-column: 1 !important; grid-row: 2 !important; margin: 0 !important; }
+  html body #page-acasa #sec-cronologie .r2-head.r3-alt .sec-sub { grid-column: 1 !important; grid-row: 3 !important; }
+  html body #page-acasa #sec-cronologie .r2-head.r3-alt > .ah-r-key { grid-column: 2 !important; grid-row: 2 / span 2 !important; margin: 0 !important; align-self: start !important; }
+}
+
+/* ---------- 2 ---------- */
+@media (min-width: 1100px) {
+  html body #page-acasa #sec-cronologie .hx-main {
+    --X: calc((100vw - 100%) / 2 - 40px);
+    width: calc(100% + var(--X)) !important; max-width: none !important; margin-left: calc(-1 * var(--X)) !important;
+    grid-template-columns: minmax(0, 1fr) 360px !important; column-gap: 48px !important;
+  }
+}
+
+/* ---------- 3 ---------- */
+html body #page-acasa #sec-cronologie .hx-folio .hx-cat { display: none !important; }
+
+/* ---------- 4 ---------- */
+html body #page-acasa #sec-cronologie .hx-step small {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; padding: 0;
+}
+html body #page-acasa #sec-cronologie .hx-step { justify-content: center !important; text-align: center !important; gap: 10px; }
+html body #page-acasa #sec-cronologie .hx-step > span { text-align: center !important; flex: 0 1 auto; }
+html body #page-acasa #sec-cronologie .hx-step { transition: scale var(--r6-dur, 220ms) var(--r6-ease, ease), background-color 200ms ease, box-shadow 200ms ease !important; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html body #page-acasa #sec-cronologie .hx-step:is(:hover, :focus-visible) { scale: 1.04; }
+}
+</style>
+<script id="runda31-js">
+/* Runda 31: doar CSS. */
+</script>
+<!-- runda31:end -->
+<!-- runda32:start -->
+<style id="runda32-css">
+/* Runda 32: „Mit sau adevăr?” și derularea. Prefix: r32-.
+   1. Fără paragraful de sub titlul capitolului („7 mituri verificate…”).
+   2. Derulare normală pe toată pagina: fără oprirea pe pagini (scroll-snap).
+   3. Imaginile de pe orbită fără ramele subțiri; rămâne doar umbra.
+   4. La hover, imaginea se mărește puțin înainte de click. (Praful care urmărea cursorul e scos din runda27.js.) */
+
+/* ---------- 1 ---------- */
+html body #page-acasa #sec-curiozitati .r10-lead { display: none !important; }
+
+/* ---------- 2 ---------- */
+html.r14-on:has(#page-acasa.active), html { scroll-snap-type: none !important; }
+
+/* ---------- 3 ---------- */
+html body #page-acasa .r10-it.r10-it {
+  border: 0 !important;
+  box-shadow: 0 26px 34px -18px rgba(60, 35, 15, .5), 0 8px 12px -8px rgba(60, 35, 15, .35) !important;
+}
+html body #page-acasa .r10-it.r10-it[aria-expanded="true"] {
+  box-shadow: 0 0 0 3px #9a3f24, 0 26px 34px -18px rgba(60, 35, 15, .5) !important;
+}
+html body #page-acasa #sec-curiozitati > .pr-dust { display: none !important; }
+
+/* ---------- 4 ---------- */
+html body #page-acasa .r10-it.r10-it { transition: scale 220ms cubic-bezier(.22, 1, .36, 1), box-shadow 220ms ease, opacity 220ms ease !important; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html body #page-acasa .r10-it.r10-it:is(:hover, :focus-visible) { scale: 1.1 !important; }
+}
+</style>
+<script id="runda32-js">
+/* Runda 32: doar CSS (vezi runda32.css). */
+</script>
+<!-- runda32:end -->
+<!-- runda33:start -->
+<style id="runda33-css">
+/* Runda 33: capul „Marea Migrație” și efectul de domino. Prefix: r33-.
+   1. Fără rândul „Efectul de domino și prețul păcii, plătit în aur”.
+   2. „03” mare, în fața titlului, ca la celelalte capitole (fără „Capitolul”).
+   3. Textul „Șocul de la 375…” stă acum în fișa efectului de domino, pe două coloane (vezi runda33.js).
+   4. Descrierile de sub ani: altă literă (EB Garamond) și cu majusculă la început. */
+
+/* ---------- 1 ---------- */
+html body #page-acasa #sec-migratie .r2-head .sec-sub { display: none !important; }
+
+/* ---------- 2 ---------- */
+html body #page-acasa .r17-ren .chapter-num::before { content: none !important; }
+html body #page-acasa .r17-ren .chapter-mark { display: flex !important; align-items: end !important; column-gap: 20px !important; }
+html body #page-acasa .r17-ren .chapter-num {
+  display: block !important; color: #a07c22 !important;
+  font: 500 calc(clamp(48px, 6vw, 96px) * 2.45)/.74 'EB Garamond', Georgia, serif !important; font-variant-numeric: lining-nums;
+  letter-spacing: -.03em !important; align-self: end !important; margin: 0 0 -.035em !important;
+}
+@media (min-width: 1024px) {
+  html body #page-acasa #sec-migratie .r2-head.r17-ren { grid-template-columns: max-content minmax(0, .95fr) minmax(0, .8fr) !important; column-gap: 48px !important; }
+}
+@media (max-width: 600px) {
+  html body #page-acasa .r17-ren :is(.sec-title, .sec-title .fw) { font-size: 40px !important; }
+  html body #page-acasa .r17-ren .chapter-num { font-size: 98px !important; }
+  html body #page-acasa .r17-ren .chapter-mark { column-gap: 14px !important; }
+}
+
+/* ---------- 3 ---------- */
+html body #page-acasa .dmn .r33-intro {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 56px;
+  max-width: none !important; margin: 22px 0 34px !important; padding: 0 !important;
+}
+html body #page-acasa .dmn .r33-intro > p { margin: 0 !important; max-width: none !important; }
+@media (max-width: 899px) {
+  html body #page-acasa .dmn .r33-intro { grid-template-columns: 1fr; row-gap: 16px; }
+}
+
+/* ---------- 4 ---------- */
+html body #page-acasa .dmn-what { display: block; font: 400 17px/1.4 'EB Garamond', Georgia, serif !important; color: #4a3a2b !important; }
+html body #page-acasa .dmn-what::first-letter { text-transform: uppercase; }
+</style>
+<script id="runda33-js">
+/* Runda 33: textul rămas singur în „Marea Migrație” („Șocul de la 375…”) intră în fișa efectului de domino,
+   sub titlul ei, pe două coloane. Pagina goală rămasă în urmă dispare. Prefix: r33-. */
+(function () {
+  function move() {
+    var row = document.querySelector('#sec-migratie .sr-row.r17-solo');
+    var dmn = document.querySelector('#sec-migratie .dmn');
+    var head = dmn && dmn.querySelector('.dmn-head');
+    if (!row || !head) return false;
+    var text = row.querySelector('.sr-text');
+    if (!text) return false;
+    text.classList.add('r33-intro');
+    head.parentNode.insertBefore(text, head.nextSibling);
+    var page = row.parentNode;
+    row.remove();
+    if (page && page.classList.contains('r14-page') && !page.children.length) page.remove();
+    return true;
+  }
+  var tries = 0;
+  function again() { if (!move() && ++tries < 40) setTimeout(again, 250); }
+  if (document.readyState === 'complete') again(); else addEventListener('load', again);
+})();
+</script>
+<!-- runda33:end -->
+<!-- runda34:start -->
+<style id="runda34-css">
+/* Runda 34: zidurile lui Teodosie ca fundal. Prefix: r34-.
+   1. Fotografia zidurilor devine fundalul întregului rând; spre dreapta se topește în pergament și acolo stă textul.
+   2. Citatul lui Ieronim urcă în dreapta, deasupra celor trei direcții (vezi runda34.js).
+   3. Fără „Presiunea a venit din trei direcții, una după alta:” și fără numerele 01 / 02 / 03. */
+
+/* ---------- 3 ---------- */
+html body #page-acasa #sec-migratie .r17-big .sr-text > p { display: none !important; }
+html body #page-acasa .r17-big .domino-list > li::before { content: none !important; display: none !important; }
+html body #page-acasa .r17-big .r34-pq { margin: 0 0 28px !important; max-width: none !important; }
+
+/* ---------- 1 + 2 ---------- */
+@media (min-width: 1024px) {
+  html body #page-acasa #sec-migratie .sr-row.r17-big.r34-bg {
+    position: relative; isolation: isolate; min-height: 720px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 520px) !important; grid-template-rows: auto 1fr !important;
+    column-gap: 56px !important; align-items: start !important; padding: 0 !important;
+  }
+  /* fotografia acoperă tot rândul */
+  html body #page-acasa #sec-migratie .r34-bg > .sr-media { position: absolute !important; inset: 0 !important; height: auto !important; align-self: stretch !important; justify-self: stretch !important; z-index: -1; margin: 0 !important; grid-area: auto !important; }
+  html body #page-acasa #sec-migratie .r34-bg .sr-fig { position: absolute !important; inset: 0 !important; height: auto !important; margin: 0 !important; }
+  html body #page-acasa #sec-migratie .r34-bg .sr-fig img {
+    position: absolute; inset: 0; width: 100% !important; height: 100% !important; aspect-ratio: auto !important;
+    object-fit: cover !important; object-position: 30% 62% !important; border-radius: 0 !important; box-shadow: none !important;
+  }
+  /* sus în stânga: umbră caldă pentru titlu; spre dreapta: pergamentul acoperă poza, ca textul să se citească */
+  html body #page-acasa #sec-migratie .r34-bg .sr-fig::after {
+    height: auto !important; inset: 0 !important; border-radius: 0 !important;
+    background:
+      linear-gradient(180deg, rgba(30, 19, 10, .78) 0, rgba(30, 19, 10, .45) 30%, rgba(30, 19, 10, 0) 55%),
+      linear-gradient(0deg, rgba(30, 19, 10, .55) 0, rgba(30, 19, 10, 0) 22%) !important;
+  }
+  /* poza se stinge spre dreapta (și puțin sus/jos) direct în fundalul paginii: fără margini, fără ramă */
+  html body #page-acasa #sec-migratie .r34-bg > .sr-media {
+    -webkit-mask-image: linear-gradient(90deg, #000 0, #000 34%, rgba(0, 0, 0, .35) 50%, transparent 62%), linear-gradient(180deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+    -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, #000 0, #000 34%, rgba(0, 0, 0, .35) 50%, transparent 62%), linear-gradient(180deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+    mask-composite: intersect;
+  }
+  html body #page-acasa #sec-migratie .r34-bg :is(.sr-fig, .sr-fig img) { border: 0 !important; outline: 0 !important; box-shadow: none !important; background: none !important; padding: 0 !important; }
+  /* legenda și sursa fotografiei: jos în stânga, pe poză */
+  html body #page-acasa #sec-migratie .r34-bg .sr-fig figcaption {
+    position: absolute; left: 48px; bottom: 24px; z-index: 2; max-width: min(46%, 520px); margin: 0 !important;
+    color: #f1e6cf !important; text-shadow: 0 1px 8px rgba(20, 12, 6, .6);
+  }
+  html body #page-acasa #sec-migratie .r34-bg .sr-fig figcaption :is(b, i, em) { color: #fff6e4 !important; }
+  html body #page-acasa #sec-migratie .r34-bg .sr-text > h3.sub-title { grid-column: 1 !important; grid-row: 1 !important; margin: 56px 48px 0 !important; }
+  html body #page-acasa #sec-migratie .r34-bg .r34-pq { grid-column: 2 !important; grid-row: 1 !important; align-self: end !important; margin: 64px 40px 32px 0 !important; }
+  html body #page-acasa #sec-migratie .r34-bg .domino-list { grid-column: 2 !important; grid-row: 2 !important; align-self: start !important; margin: 0 40px 64px 0 !important; gap: 22px !important; }
+}
+</style>
+<script id="runda34-js">
+/* Runda 34: citatul lui Ieronim („Orașul care a cucerit lumea…”) intră în rândul cu zidurile lui Teodosie,
+   în dreapta, deasupra celor trei direcții. Prefix: r34-. */
+(function () {
+  function move() {
+    var row = document.querySelector('#sec-migratie .sr-row.r17-big');
+    var list = row && row.querySelector('.domino-list');
+    var pq = document.querySelector('#sec-migratie figure.pq');
+    if (!row || !list || !pq) return false;
+    if (row.contains(pq)) return true;
+    pq.classList.add('r34-pq');
+    list.parentNode.insertBefore(pq, list);
+    row.classList.add('r34-bg');
+    return true;
+  }
+  var tries = 0;
+  function again() { if (!move() && ++tries < 40) setTimeout(again, 250); }
+  if (document.readyState === 'complete') again(); else addEventListener('load', again);
+})();
+</script>
+<!-- runda34:end -->
+<!-- runda35:start -->
+<style id="runda35-css">
+/* Runda 35: Atlasul. Prefix: r35-.
+   1. Trimiterea spre Atlas (în „Marea Migrație”): fără placă și fără ramă; „Atlasul Migrației” mare, în EB Garamond,
+      nu cu majuscule spațiate; fără rândul de surse de dedesubt.
+   2. Capul capitolului 04: „04” și titlul pe un rând întreg, în stânga; dedesubt textul în stânga și „Ce trebuie să reții” în dreapta;
+      fără „Drumurile, pe hartă”. */
+
+/* ---------- 1 ---------- */
+html body #page-acasa .r25-side .to-atlas.to-atlas { padding: 0 !important; background: none !important; box-shadow: none !important; border: 0 !important; }
+html body #page-acasa .r25-side .to-atlas.to-atlas::before {
+  content: "Atlasul Migrației"; margin: 0 0 14px; font: 600 clamp(34px, 3.4vw, 48px)/1.05 'EB Garamond', Georgia, serif;
+  letter-spacing: -.01em; text-transform: none; color: #221911;
+}
+html body #page-acasa .r25-side .section-sources { display: none !important; }
+
+/* ---------- 2 ---------- */
+html body #page-acasa #sec-atlas .r2-head .r6-span > i { display: none !important; }
+@media (min-width: 1024px) {
+  html body #page-acasa #sec-atlas .r2-head.r3-alt {
+    display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; column-gap: 72px !important; row-gap: 0 !important; align-items: start !important;
+  }
+  html body #page-acasa #sec-atlas .r2-head.r3-alt > .r2-head-l { display: contents !important; }
+  html body #page-acasa #sec-atlas .r2-head.r3-alt .chapter-mark { grid-column: 1 / -1 !important; grid-row: 1 !important; justify-self: start; margin: 0 0 24px !important; }
+  html body #page-acasa #sec-atlas .r2-head.r3-alt .r6-span { grid-column: 1 !important; grid-row: 2 !important; margin: 0 !important; }
+  html body #page-acasa #sec-atlas .r2-head.r3-alt .sec-sub { grid-column: 1 !important; grid-row: 3 !important; margin: 14px 0 0 !important; max-width: none !important; }
+  html body #page-acasa #sec-atlas .r2-head.r3-alt > .ah-r-key { grid-column: 2 !important; grid-row: 2 / span 2 !important; margin: 0 !important; align-self: start !important; transform: none !important; }
+}
+</style>
+<script id="runda35-js">
+/* Runda 35: titlul capitolului 04 devine „Atlasul Migrației Hunice” (cu majuscule la fiecare cuvânt). Prefix: r35-. */
+(function () {
+  function fix() {
+    var h = document.querySelector('#sec-atlas .r2-head .sec-title');
+    if (!h) return false;
+    Array.prototype.forEach.call(h.querySelectorAll('.fw'), function (w) {
+      var t = w.textContent;
+      if (/^[a-zăâîșț]/.test(t)) w.textContent = t.charAt(0).toUpperCase() + t.slice(1);
+    });
+    return true;
+  }
+  var tries = 0;
+  function again() { if (!fix() && ++tries < 40) setTimeout(again, 250); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', again); else again();
+})();
+</script>
+<!-- runda35:end -->
+<!-- runda36:start -->
+<style id="runda36-css">
+/* Runda 36. Prefix: r36-.
+   1. „Drumul hunilor”: fără rândul „Hartă de bază…” pe hartă (aceeași hartă e creditată la Atlas și în lista de surse).
+   2. „Personalități & impact”: „05” și titlul pe un singur rând mare, sus; textul începe dedesubt
+      (stânga: anii și descrierea, dreapta: „Ce trebuie să reții”).
+   3. Fără pătratul „451 · Câmpiile Catalaunice” din fișa lui Aetius.
+   4. Etichetele lui Aetius („Ostatic la huni”…) cu litera de carte, nu cu majuscule spațiate. */
+
+/* ---------- 1 ---------- */
+html body #sec-drum .sc-credit { display: none !important; }
+
+/* ---------- 2 ---------- */
+@media (min-width: 1024px) {
+  html body #page-acasa #sec-personalitati .r2-head {
+    display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; column-gap: 72px !important; row-gap: 0 !important; align-items: start !important;
+  }
+  html body #page-acasa #sec-personalitati .r2-head > .r2-head-l { display: contents !important; }
+  html body #page-acasa #sec-personalitati .r2-head .chapter-mark { grid-column: 1 / -1 !important; grid-row: 1 !important; justify-self: start; margin: 0 0 24px !important; }
+  html body #page-acasa #sec-personalitati .r2-head .sec-title { white-space: nowrap; }
+  html body #page-acasa #sec-personalitati .r2-head :is(.sec-title, .sec-title .fw) { font-size: min(86.4px, 5.6vw) !important; }
+  html body #page-acasa #sec-personalitati .r2-head .sec-title .fw { display: inline !important; }
+  html body #page-acasa #sec-personalitati .r2-head .r6-span { grid-column: 1 !important; grid-row: 2 !important; margin: 0 !important; }
+  html body #page-acasa #sec-personalitati .r2-head .sec-sub { grid-column: 1 !important; grid-row: 3 !important; margin: 14px 0 0 !important; max-width: none !important; }
+  html body #page-acasa #sec-personalitati .r2-head > .ah-r-key { grid-column: 2 !important; grid-row: 2 / span 2 !important; margin: 0 !important; align-self: start !important; transform: none !important; }
+}
+
+/* ---------- 3 ---------- */
+html body #page-acasa #sec-personalitati .r12-badge { display: none !important; }
+
+/* ---------- 4 ---------- */
+html body #page-acasa #sec-personalitati .duel.dk.r12 .r12-b .r12-tags li {
+  font: italic 500 19px/1.3 'EB Garamond', Georgia, serif !important; letter-spacing: 0 !important; text-transform: none !important; color: #7a2e1a !important;
+}
+</style>
+<script id="runda36-js">
+/* Runda 36: doar CSS (vezi runda36.css). */
+</script>
+<!-- runda36:end -->
+<!-- runda37:start -->
+<style id="runda37-css">
+/* Runda 37. Prefix: r37-.
+   1. Citatul lui Iordanes vine după rândul despre sfârșitul hegemoniei (vezi runda37.js).
+   2. „Joacă acum”: fără liniile subțiri din interior; la hover se mărește doar butonul, nu tot cardul.
+   3. Fără eticheta „Jocul” de deasupra titlului. */
+
+/* ---------- 1 ---------- */
+html body #page-acasa #sec-personalitati .r37-pq { margin: 72px auto 24px !important; }
+
+/* ---------- 2 ---------- */
+html body #page-acasa .cta-card .cta-btn.cta-btn { box-shadow: none !important; border: 0 !important; transition: scale 220ms cubic-bezier(.22, 1, .36, 1), background-color 200ms ease !important; }
+html body #page-acasa .cta-card .cta-btn.cta-btn:focus-visible { outline: 2px solid #9a3f24 !important; outline-offset: 3px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html body .cta-card.cta-card:is(:hover, :focus-within) { scale: none !important; }
+  html body #page-acasa .cta-card .cta-btn.cta-btn:is(:hover, :focus-visible) { scale: 1.06; }
+}
+
+/* ---------- 3 ---------- */
+html body #page-acasa .cta-card .kicker { display: none !important; }
+</style>
+<script id="runda37-js">
+/* Runda 37: citatul lui Iordanes („O luptă cumplită…”) coboară după rândul „Sfârșitul hegemoniei · 453 – 469”. Prefix: r37-. */
+(function () {
+  function move() {
+    var pq = Array.prototype.find.call(document.querySelectorAll('#sec-personalitati figure.pq'), function (p) { return /cumplit/.test(p.textContent); });
+    var row = document.querySelector('#sec-personalitati .r21-year');
+    row = row && row.closest('.sr-row');
+    if (!pq || !row) return false;
+    if (pq.previousElementSibling === row) return true;
+    row.parentNode.insertBefore(pq, row.nextSibling);
+    pq.classList.add('r37-pq');
+    return true;
+  }
+  var tries = 0;
+  function again() { if (!move() && ++tries < 40) setTimeout(again, 250); }
+  if (document.readyState === 'complete') again(); else addEventListener('load', again);
+})();
+</script>
+<!-- runda37:end -->
 </body>
 </html>

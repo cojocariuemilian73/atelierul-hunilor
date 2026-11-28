@@ -15,7 +15,6 @@
   }
   drum();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', drum);
-  var tries = 0;
-  function again() { if (!praf() && ++tries < 40) setTimeout(again, 250); }
-  if (document.readyState === 'complete') again(); else addEventListener('load', again);
+  // runda 32: fără praful care urmărește cursorul pe orbită
+  void praf;
 })();
