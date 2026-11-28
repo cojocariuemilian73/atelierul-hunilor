@@ -1512,5 +1512,37 @@ html body #page-acasa #sec-origini .r2-head .r6-span > i { display: none !import
 /* Runda 28: doar CSS. */
 </script>
 <!-- runda28:end -->
+<!-- runda29:start -->
+<style id="runda29-css">
+/* Runda 29. Prefix: r29-.
+   1. „Viața nomadă”: fără discul de teracotă din spatele gravurii; arcul compozit pe aceeași linie și lățime cu gravura,
+      cu descrierea dedesubt.
+   2. Punctele de pe fotografii: inelul auriu apare doar cât timp cursorul sau focusul e pe punct, nu rămâne după.
+   3. „Vezi drumurile în atlas →”: fără liniile subțiri de contur. */
+
+/* ---------- 1 ---------- */
+html body #page-acasa .r11-tour > .sr-media::before { content: none !important; display: none !important; }
+html body #page-acasa .sr-row.r11-tour .photo-evidence {
+  display: block !important; margin: 28px 0 0 10% !important; width: 90% !important; max-width: none !important;
+}
+html body #page-acasa .sr-row.r11-tour .photo-evidence .photo-points { width: 100% !important; max-width: none !important; margin: 0 !important; }
+html body #page-acasa .sr-row.r11-tour .photo-evidence .photo-points img { display: block; width: 100% !important; height: auto !important; max-height: none !important; max-width: none !important; }
+html body #page-acasa .sr-row.r11-tour .photo-evidence figcaption { margin: 14px 0 0 !important; max-width: 82%; }
+@media (max-width: 1023px) {
+  html body #page-acasa .sr-row.r11-tour .photo-evidence { margin-left: 0 !important; width: 100% !important; }
+}
+
+/* ---------- 2 ---------- */
+html body .photo-point.r2-on:not(:hover):not(:focus-visible)::before { opacity: 0 !important; }
+html body .photo-point.r2-on:not(:hover):not(:focus-visible) { transform: none !important; }
+
+/* ---------- 3 ---------- */
+html body #page-acasa .ptol-map .r11-btn.r11-btn { box-shadow: none !important; border: 0 !important; outline: 0; }
+html body #page-acasa .ptol-map .r11-btn.r11-btn:focus-visible { outline: 2px solid #9a3f24 !important; outline-offset: 3px; }
+</style>
+<script id="runda29-js">
+/* Runda 29: doar CSS. */
+</script>
+<!-- runda29:end -->
 </body>
 </html>
