@@ -1836,5 +1836,65 @@ html body #page-acasa .cta-card .kicker { display: none !important; }
 })();
 </script>
 <!-- runda37:end -->
+<!-- runda38:start -->
+<style id="runda38-css">
+/* Runda 38. Prefix: r38-.
+   1. Coperta: fresca nu se mai mărește încet (fără efectul Ken Burns).
+   2. Zidurile lui Teodosie: fotografia pornește de la marginea din stânga a ecranului, fără fâșia goală.
+   3. Atlas: „Ce trebuie să reții” coboară, la nivelul textului din stânga.
+   4. „Drumul hunilor”: textul etapei intră mai lin (vezi și runda38.js pentru hartă). */
+
+/* ---------- 1 ---------- */
+html body #page-acasa #acasa .hero-img { animation: none !important; scale: 1 !important; transform: none !important; }
+
+/* ---------- 2 ---------- */
+@media (min-width: 1024px) {
+  html body #page-acasa #sec-migratie .sr-row.r17-big.r34-bg { --X: calc((100vw - 100%) / 2) !important; }
+  html body #page-acasa #sec-migratie .r34-bg .sr-fig figcaption { left: calc((100vw - 1120px) / 2) !important; }
+}
+
+/* ---------- 3 ---------- */
+@media (min-width: 1024px) {
+  html body #page-acasa #sec-atlas .r2-head.r3-alt > .ah-r-key { grid-row: 3 !important; align-self: end !important; margin: 0 !important; }
+}
+
+/* ---------- 4 ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html body #sec-drum .sc-panel.sc-in > * { animation: r38-in 560ms cubic-bezier(.22, 1, .36, 1) both !important; }
+  html body #sec-drum .sc-panel.sc-in > :nth-child(n+3) { animation-delay: 60ms !important; }
+  html body #sec-drum .sc-panel.sc-in > :nth-child(n+4) { animation-delay: 120ms !important; }
+  html body #sec-drum .sc-panel.sc-in > :nth-child(n+5) { animation-delay: 170ms !important; }
+  html body #sec-drum :is(.sc-mk, .sc-label, .sc-here) { transition: opacity 420ms ease, background-color 420ms ease !important; }
+}
+@keyframes r38-in { from { opacity: 0; transform: translate3d(0, var(--sc-dy, 12px), 0); filter: blur(2px); } to { opacity: 1; transform: none; filter: none; } }
+</style>
+<script id="runda38-js">
+/* Runda 38: „Drumul hunilor” mai lin. Harta (camera, traseul, etapa) nu mai sare cu fiecare pas al rotiței:
+   progresul afișat urmează derularea cu o mică întârziere (urmărire exponențială în funcție de timp).
+   Când utilizatorul preferă mișcare redusă, harta urmează derularea direct, ca înainte. Prefix: r38-. */
+(function () {
+  var TAU = 260;   // ms: cât de repede ajunge harta din urmă derularea
+  function patch(sc) {
+    if (!sc || sc.__r38) return !!sc;
+    sc.__r38 = true;
+    var raw = sc.progress.bind(sc), shown = null, last = 0;
+    sc.progress = function () {
+      var target = raw(), now = performance.now();
+      if (sc.mqReduce && sc.mqReduce.matches) { shown = target; return target; }
+      if (shown === null || Math.abs(target - shown) > 0.3) { shown = target; last = now; return target; }   // salt mare (meniu, încărcare): direct
+      var dt = Math.min(64, now - (last || now)); last = now;
+      shown += (target - shown) * (1 - Math.exp(-dt / TAU));
+      if (Math.abs(target - shown) < 1e-4) shown = target;
+      else requestAnimationFrame(function () { sc.request(); });   // continuă până ajunge
+      return shown;
+    };
+    return true;
+  }
+  var tries = 0;
+  function again() { if (!patch(window.AH_SCROLLY) && ++tries < 60) setTimeout(again, 250); }
+  if (document.readyState === 'complete') again(); else addEventListener('load', again);
+})();
+</script>
+<!-- runda38:end -->
 </body>
 </html>
