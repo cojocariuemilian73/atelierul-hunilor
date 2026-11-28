@@ -1,0 +1,26 @@
+/* Runda 28. Prefix: r28-.
+   1. Numărul capitolului („01”, „02”…) e cât ambele rânduri ale titlului: cifrele merg de la vârful primului rând
+      până la baza celui de-al doilea.
+   2. Primul text de după capul capitolului urcă: fără spațiul dublu dintre pagini și fără centrarea pe imaginea rotundă. */
+
+/* ---------- 1. numărul capitolului ---------- */
+html body #page-acasa .r2-head:not(.r17-ren) .chapter-mark { align-items: end !important; }
+html body #page-acasa .r2-head:not(.r17-ren) .chapter-num {
+  font: 500 calc(clamp(48px, 6vw, 96px) * 2.45)/.74 'EB Garamond', Georgia, serif !important; font-variant-numeric: lining-nums;
+  letter-spacing: -.03em !important; align-self: end !important; margin: 0 0 -.035em !important;
+}
+
+/* ---------- 2. textul urcă după capul capitolului ---------- */
+html body #page-acasa .r14-page:has(> .r2-head) { padding-bottom: 0 !important; }
+html body #page-acasa .r14-page:has(> .r2-head) + .r14-page { padding-top: 12px !important; }
+html body #page-acasa .r2-head { padding-bottom: 0 !important; }
+@media (min-width: 1024px) {
+  html body #page-acasa .sr-row.r11-mission { align-items: start !important; }
+  html body #page-acasa .sr-row.r11-mission > .sr-text { padding-top: 24px !important; }
+}
+/* telefon: cifra mare lasă mai puțin loc titlului; titlul scade puțin ca „Personalități” să încapă pe rând */
+@media (max-width: 600px) {
+  html body #page-acasa .r2-head:not(.r17-ren) :is(.sec-title, .sec-title .fw) { font-size: 40px !important; }
+  html body #page-acasa .r2-head:not(.r17-ren) .chapter-num { font-size: 98px !important; }
+  html body #page-acasa .r2-head:not(.r17-ren) .chapter-mark { column-gap: 14px !important; }
+}
