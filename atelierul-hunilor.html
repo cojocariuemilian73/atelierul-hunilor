@@ -17769,5 +17769,198 @@ html body #page-acasa #acasa .hero-img { animation: none !important; scale: 1 !i
 })();
 </script>
 <!-- runda38:end -->
+<!-- runda39:start -->
+<style id="runda39-css">
+/* Runda 39: patru așezări de revistă pe secțiuni existente, în culorile site-ului. Prefix: r39-.
+   A .r39-vit (Pietroasa)       text în stânga, planșa mare în dreapta, cu un colț decupat; legenda discretă dedesubt.
+   B .r39-scn (solidul de aur)  moneda în centru, cifrele-cheie în fișe în jur, textul notei dedesubt.
+   C .r39-ep  (476 și după)     titlul în stânga, consecințele în dreapta, Delacroix larg dedesubt.
+   D .r39-ov  (mitul înlocuirii) ce se spune în stânga, craniul în oval la mijloc, precizarea și două repere în dreapta. */
+
+/* ---------- fișele cu cifre (B, D) ---------- */
+html body #page-acasa .r39-stat { display: grid; gap: 4px; margin: 0 !important; }
+html body #page-acasa .r39-stat .r39-num { font: 600 clamp(34px, 3.2vw, 46px)/1 'EB Garamond', Georgia, serif; color: #85681f; font-variant-numeric: lining-nums; }
+html body #page-acasa .r39-stat .r39-lab { font: 500 14px/1.4 'Source Sans 3', system-ui, sans-serif; color: #5f5044; max-width: 22ch; }
+html body #page-acasa .r39-stat.r39-dark { background: #221911; padding: 20px 22px; border-radius: 14px; box-shadow: 0 24px 40px -24px rgba(30, 19, 10, .7); }
+html body #page-acasa .r39-stat.r39-dark .r39-num { color: #e0bd6a; }
+html body #page-acasa .r39-stat.r39-dark .r39-lab { color: #e6dac2; }
+
+/* ================= A. vitrina (Pietroasa) ================= */
+@media (min-width: 1024px) {
+  html body #page-acasa .sr-row.r39-vit {
+    display: grid !important; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr) !important; column-gap: 64px !important;
+    align-items: center !important; direction: ltr !important;
+  }
+  html body #page-acasa .r39-vit > .sr-text { grid-column: 1 !important; grid-row: 1 !important; order: 0 !important; max-width: none !important; }
+  html body #page-acasa .r39-vit > .sr-media { grid-column: 2 !important; grid-row: 1 !important; order: 0 !important; position: relative !important; top: auto !important; margin: 0 !important; }
+}
+html body #page-acasa .r39-vit .sr-media .sr-fig { margin: 0 !important; }
+html body #page-acasa .r39-vit .sr-media img {
+  display: block; width: 100% !important; max-width: none !important; height: auto !important; max-height: none !important;
+  border-radius: 22px !important; border: 0 !important; padding: 0 !important; box-shadow: 0 34px 60px -36px rgba(43, 30, 22, .7) !important;
+  /* colțul din stânga jos decupat, ca la o vitrină */
+  -webkit-mask-image: radial-gradient(circle at 0 100%, transparent 0 15%, #000 calc(15% + 1px));
+  mask-image: radial-gradient(circle at 0 100%, transparent 0 15%, #000 calc(15% + 1px));
+}
+html body #page-acasa .r39-vit .sr-media figcaption { margin: 16px 0 0 18% !important; max-width: 46ch; font-size: 14px !important; color: #5f5044 !important; }
+
+/* ================= B. scena cu repere (solidul de aur) ================= */
+html body #page-acasa .gold-context.r39-scn .r39-moved { display: none !important; }
+@media (min-width: 1024px) {
+  html body #page-acasa .gold-context.r39-scn {
+    display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr) !important;
+    grid-template-rows: auto auto auto; column-gap: 0 !important; row-gap: 0 !important; align-items: center !important;
+    max-width: 1120px !important; margin-inline: auto !important;
+  }
+  html body #page-acasa .r39-scn > .sr-fig { grid-column: 2 !important; grid-row: 1 / span 2 !important; margin: 0 !important; position: relative; z-index: 1; width: auto !important; max-width: none !important; display: block !important; }
+  html body #page-acasa .r39-scn > .sr-fig .photo-points { width: 100% !important; max-width: none !important; margin: 0 !important; }
+  html body #page-acasa .r39-scn > .sr-fig .photo-points img {
+    width: 100% !important; height: auto !important; max-height: none !important; max-width: none !important; display: block;
+    border-radius: 28px !important; box-shadow: 0 40px 70px -40px rgba(43, 30, 22, .75) !important; background: #2b1d12;
+  }
+  html body #page-acasa .r39-scn > .sr-fig figcaption { margin: 14px 0 0 !important; max-width: none !important; text-align: center; font-size: 14px !important; }
+  html body #page-acasa .r39-scn > .r39-s1 { grid-column: 1; grid-row: 1; justify-self: end; margin: 0 -36px 0 0 !important; position: relative; z-index: 2; }
+  html body #page-acasa .r39-scn > .r39-s2 {
+    grid-column: 3; grid-row: 2; justify-self: start; margin: 0 0 0 -36px !important; position: relative; z-index: 2;
+    background: #f6efe0; padding: 18px 22px; border-radius: 14px; box-shadow: 0 24px 40px -26px rgba(43, 30, 22, .55);
+  }
+  html body #page-acasa .r39-scn > aside.r9-note { display: contents !important; }
+  html body #page-acasa .r39-scn > aside.r9-note > .r9n-tag { grid-column: 1 / -1; grid-row: 3; justify-self: center; margin: 44px 0 0 !important; }
+  html body #page-acasa .r39-scn > aside.r9-note > .r9n-text { grid-column: 1 / -1; grid-row: 4; justify-self: center; max-width: 72ch !important; margin: 10px 0 0 !important; text-align: center; }
+  html body #page-acasa .r39-scn > aside.r9-note > .r9n-src { grid-column: 1 / -1; grid-row: 5; justify-self: center; margin: 10px 0 0 !important; }
+}
+@media (max-width: 1023px) {
+  html body #page-acasa .gold-context.r39-scn { display: grid !important; grid-template-columns: 1fr 1fr; gap: 18px 14px !important; }
+  html body #page-acasa .r39-scn > * { grid-column: 1 / -1; }
+  html body #page-acasa .r39-scn > .r39-s1, html body #page-acasa .r39-scn > .r39-s2 { order: 2; grid-column: auto; align-self: stretch; }
+  html body #page-acasa .r39-scn > .r39-s2 { background: #f6efe0; padding: 16px 18px; border-radius: 14px; }
+  html body #page-acasa .r39-scn > .r39-s1 { padding: 16px 18px; }
+  html body #page-acasa .r39-scn .r39-stat .r39-num { font-size: 30px; }
+  html body #page-acasa .r39-scn > aside.r9-note { order: 3; }
+}
+
+/* ================= C. episodul (476 și după) ================= */
+@media (min-width: 1024px) {
+  html body #page-acasa .sr-row.r39-ep {
+    display: grid !important; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr) !important; grid-template-rows: auto auto !important;
+    column-gap: 72px !important; row-gap: 40px !important; align-items: start !important;
+  }
+  html body #page-acasa .r39-ep > .sr-text { display: contents !important; }
+  html body #page-acasa .r39-ep > .sr-text > h3 { grid-column: 1 !important; grid-row: 1 !important; margin: 0 !important; font-size: clamp(40px, 4.2vw, 60px) !important; line-height: 1.04 !important; }
+  html body #page-acasa .r39-ep > .sr-text > :not(h3) { grid-column: 2 !important; grid-row: 1 !important; margin: 6px 0 0 !important; max-width: none !important; }
+  html body #page-acasa .r39-ep > .sr-media {
+    grid-column: 1 / -1 !important; grid-row: 2 !important; position: relative !important; top: auto !important; margin: 0 !important; max-width: none !important; width: auto !important;
+  }
+}
+html body #page-acasa .r39-ep > .sr-media { position: relative !important; top: auto !important; }
+html body #page-acasa .r39-ep > .sr-media .sr-fig { margin: 0 !important; }
+html body #page-acasa .r39-ep > .sr-media img {
+  display: block; width: 100% !important; max-width: none !important; height: auto !important; max-height: 62vh !important; object-fit: cover !important;
+  border-radius: 22px !important; border: 0 !important; padding: 0 !important; box-shadow: 0 36px 60px -38px rgba(43, 30, 22, .7) !important;
+}
+html body #page-acasa .r39-ep > .sr-media figcaption { margin: 14px 0 0 !important; max-width: 80ch; }
+
+/* ================= D. vitrina ovală (mitul înlocuirii) ================= */
+@media (min-width: 1024px) {
+  html body #page-acasa .r10-band.r39-ov {
+    display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 320px) minmax(0, 1fr) !important;
+    grid-template-rows: auto auto auto 1fr !important; column-gap: 56px !important; row-gap: 0 !important; align-items: start !important;
+    background: none !important; padding: 0 !important; max-width: 1120px !important; margin-inline: auto !important;
+  }
+  html body #page-acasa .r39-ov > .r10-band-text { display: contents !important; }
+  html body #page-acasa .r39-ov > .r10-band-img { grid-column: 2 !important; grid-row: 1 / span 4 !important; align-self: center !important; margin: 0 !important; width: auto !important; max-width: none !important; }
+  html body #page-acasa .r39-ov .r10-band-label:first-of-type { grid-column: 1; grid-row: 1; }
+  html body #page-acasa .r39-ov .r10-band-q { grid-column: 1; grid-row: 2; }
+  html body #page-acasa .r39-ov .r10-band-label:not(:first-of-type) { grid-column: 3; grid-row: 1; }
+  html body #page-acasa .r39-ov .r10-band-a { grid-column: 1; grid-row: 3 / span 2; }
+  html body #page-acasa .r39-ov .r10-band-more { grid-column: 3; grid-row: 2; }
+  html body #page-acasa .r39-ov .r39-ov-stats { grid-column: 3; grid-row: 3; }
+  html body #page-acasa .r39-ov .r10-band-src { grid-column: 3; grid-row: 4; }
+}
+html body #page-acasa .r39-ov .r10-band-q { font: 500 clamp(28px, 2.6vw, 38px)/1.15 'EB Garamond', Georgia, serif !important; color: #221911 !important; margin: 8px 0 22px !important; }
+html body #page-acasa .r39-ov :is(.r10-band-a, .r10-band-more) { margin: 0 0 18px !important; max-width: none !important; border: 0 !important; padding: 0 !important; box-shadow: none !important; }
+html body #page-acasa .r39-ov .r10-band-src { align-self: start !important; margin: 0 !important; }
+html body #page-acasa .r39-ov .r39-ov-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 8px 0 18px; }
+html body #page-acasa .r39-ov .r39-ov-stats .r39-num { color: #9a3f24; }
+/* craniul în oval, ca într-o vitrină */
+html body #page-acasa .r39-ov > .r10-band-img .photo-points, html body #page-acasa .r39-ov > .r10-band-img > img { width: 100% !important; max-width: none !important; margin: 0 !important; }
+html body #page-acasa .r39-ov > .r10-band-img img {
+  display: block; width: 100% !important; height: auto !important; aspect-ratio: 3 / 4.4 !important; max-height: none !important; object-fit: cover !important;
+  border-radius: 999px !important; border: 0 !important; padding: 0 !important; box-shadow: 0 40px 70px -40px rgba(43, 30, 22, .75) !important;
+}
+html body #page-acasa .r39-ov > .r10-band-img figcaption { margin: 16px 0 0 !important; text-align: center; font-size: 13.5px !important; }
+@media (max-width: 1023px) {
+  html body #page-acasa .r39-ov > .r10-band-img { width: min(300px, 78%) !important; margin: 0 auto 24px !important; }
+}
+
+/* C: consecințele ca un context scurt, pe două coloane, fără scara în trepte; titlul mare */
+@media (min-width: 1024px) {
+  html body #page-acasa #sec-personalitati .r39-ep > .sr-text > h3.sub-title { font-size: clamp(40px, 4.2vw, 60px) !important; line-height: 1.04 !important; }
+  html body #page-acasa #sec-personalitati .r39-ep .cascade { display: grid !important; grid-template-columns: 1fr 1fr; column-gap: 40px; row-gap: 22px; padding: 0 !important; }
+}
+html body #page-acasa #sec-personalitati .r39-ep .cascade li.cs-step { margin: 0 !important; padding-left: 0 !important; max-width: none !important; width: auto !important; }
+html body #page-acasa #sec-personalitati .r39-ep .cascade li.cs-step > p { max-width: none !important; }
+html body #page-acasa #sec-personalitati .r39-ep .cascade li.cs-step :is(p) { margin: 0 !important; }
+html body #page-acasa #sec-personalitati .r39-ep .cascade li.cs-step::before, html body #page-acasa #sec-personalitati .r39-ep .cascade li.cs-step::after { content: none !important; display: none !important; }
+html body #page-acasa #sec-personalitati .r39-ep .cascade .it-year { font: 600 22px/1.1 'EB Garamond', Georgia, serif !important; color: #85681f !important; margin: 0 0 6px !important; }
+/* D pe telefon: fără panoul de fundal, ca pe ecran lat */
+html body #page-acasa .r10-band.r39-ov { background: none !important; box-shadow: none !important; border: 0 !important; }
+</style>
+<script id="runda39-js">
+/* Runda 39: patru așezări noi pe secțiuni existente (doar clase + două mici fișe cu cifre luate din textul existent).
+   A „vitrină” (tip Veluno): Tezaurul de la Pietroasa: text în stânga, planșa mare în dreapta, cu colț decupat.
+   B „scenă cu repere” (tip Triloe 03): solidul lui Teodosie al II-lea în centru, cifrele-cheie în jur.
+   C „episod” (tip Triloe 06): „Consecințe de lungă durată”: titlul în stânga, consecințele în dreapta, Delacroix larg dedesubt.
+   D „vitrină ovală” (tip Skyline): mitul înlocuirii populației: ce se spune în stânga, craniul de la Mözs în oval, precizarea în dreapta.
+   Prefix: r39-. */
+(function () {
+  function el(tag, cls, html) { var e = document.createElement(tag); e.className = cls; if (html) e.innerHTML = html; return e; }
+  function stat(num, label, dark) {
+    var s = el('p', 'r39-stat' + (dark ? ' r39-dark' : ''));
+    s.appendChild(el('b', 'r39-num', num)); s.appendChild(el('span', 'r39-lab', label));
+    return s;
+  }
+  var done = {};
+  function A() {
+    var row = Array.prototype.find.call(document.querySelectorAll('#sec-personalitati .sr-row'), function (r) { return /Pietroasa/.test(r.textContent) && r.querySelector('h3'); });
+    if (!row) return false; row.classList.add('r39-vit'); return true;
+  }
+  function B() {
+    var g = document.querySelector('#sec-migratie .gold-context'); if (!g) return false;
+    if (g.classList.contains('r39-scn')) return true;
+    var note = g.querySelector('aside.r9-note'), num = note && note.querySelector('.r9n-num'), unit = note && note.querySelector('.r9n-unit');
+    if (!note || !num || !unit) return false;
+    g.classList.add('r39-scn');
+    var s1 = stat(num.textContent.trim(), unit.textContent.trim() + ': greutatea fixă a unui solid', true); s1.classList.add('r39-s1');
+    var s2 = stat('408–450', 'domnia lui Teodosie al II-lea, care a plătit tributul'); s2.classList.add('r39-s2');
+    num.classList.add('r39-moved'); unit.classList.add('r39-moved');
+    g.appendChild(s1); g.appendChild(s2);
+    return true;
+  }
+  function C() {
+    var row = document.querySelector('#sec-personalitati .sr-row.ux-sticky-row'); if (!row) return false;
+    row.classList.add('r39-ep'); return true;
+  }
+  function D() {
+    var b = document.querySelector('#sec-personalitati .r10-band'); if (!b) return false;
+    if (b.classList.contains('r39-ov')) return true;
+    var t = b.querySelector('.r10-band-text'); if (!t) return false;
+    b.classList.add('r39-ov');
+    var box = el('div', 'r39-ov-stats');
+    box.appendChild(stat('sec. V', 'craniul deformat de la Mözs, Ungaria'));
+    box.appendChild(stat('2022', 'studiul genetic Maróti et al.'));
+    t.appendChild(box);
+    return true;
+  }
+  var tries = 0;
+  function run() {
+    var ok = true;
+    [['A', A], ['B', B], ['C', C], ['D', D]].forEach(function (p) { if (!done[p[0]]) done[p[0]] = p[1](); ok = ok && done[p[0]]; });
+    if (!ok && ++tries < 40) setTimeout(run, 250);
+  }
+  if (document.readyState === 'complete') run(); else addEventListener('load', run);
+})();
+</script>
+<!-- runda39:end -->
 </body>
 </html>
