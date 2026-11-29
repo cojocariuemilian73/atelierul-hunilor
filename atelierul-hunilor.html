@@ -17798,36 +17798,35 @@ html body #page-acasa .r39-vit .sr-media .sr-fig { margin: 0 !important; }
 html body #page-acasa .r39-vit .sr-media img {
   display: block; width: 100% !important; max-width: none !important; height: auto !important; max-height: none !important;
   border-radius: 22px !important; border: 0 !important; padding: 0 !important; box-shadow: 0 34px 60px -36px rgba(43, 30, 22, .7) !important;
-  /* colțul din stânga jos decupat, ca la o vitrină */
-  -webkit-mask-image: radial-gradient(circle at 0 100%, transparent 0 15%, #000 calc(15% + 1px));
-  mask-image: radial-gradient(circle at 0 100%, transparent 0 15%, #000 calc(15% + 1px));
 }
-html body #page-acasa .r39-vit .sr-media figcaption { margin: 16px 0 0 18% !important; max-width: 46ch; font-size: 14px !important; color: #5f5044 !important; }
+html body #page-acasa .r39-vit .sr-media figcaption { margin: 16px 0 0 !important; max-width: 46ch; font-size: 14px !important; color: #5f5044 !important; }
 
 /* ================= B. scena cu repere (solidul de aur) ================= */
 html body #page-acasa .gold-context.r39-scn .r39-moved { display: none !important; }
 @media (min-width: 1024px) {
   html body #page-acasa .gold-context.r39-scn {
-    display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr) !important;
-    grid-template-rows: auto auto auto; column-gap: 0 !important; row-gap: 0 !important; align-items: center !important;
+    display: grid !important; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr) !important;
+    grid-template-rows: auto auto auto; column-gap: 88px !important; row-gap: 0 !important; align-items: center !important;
     max-width: 1120px !important; margin-inline: auto !important;
   }
-  html body #page-acasa .r39-scn > .sr-fig { grid-column: 2 !important; grid-row: 1 / span 2 !important; margin: 0 !important; position: relative; z-index: 1; width: auto !important; max-width: none !important; display: block !important; }
+  /* stânga: moneda, cu cele două fișe care o încalecă */
+  html body #page-acasa .r39-scn > .sr-fig { grid-column: 1 !important; grid-row: 1 / span 3 !important; margin: 0 48px !important; position: relative; z-index: 1; width: auto !important; max-width: none !important; display: block !important; }
   html body #page-acasa .r39-scn > .sr-fig .photo-points { width: 100% !important; max-width: none !important; margin: 0 !important; }
   html body #page-acasa .r39-scn > .sr-fig .photo-points img {
     width: 100% !important; height: auto !important; max-height: none !important; max-width: none !important; display: block;
     border-radius: 28px !important; box-shadow: 0 40px 70px -40px rgba(43, 30, 22, .75) !important; background: #2b1d12;
   }
-  html body #page-acasa .r39-scn > .sr-fig figcaption { margin: 14px 0 0 !important; max-width: none !important; text-align: center; font-size: 14px !important; }
-  html body #page-acasa .r39-scn > .r39-s1 { grid-column: 1; grid-row: 1; justify-self: end; margin: 0 -36px 0 0 !important; position: relative; z-index: 2; }
+  html body #page-acasa .r39-scn > .sr-fig figcaption { margin: 14px 0 0 !important; max-width: none !important; font-size: 14px !important; }
+  html body #page-acasa .r39-scn > .r39-s1 { grid-column: 1; grid-row: 1; justify-self: start; align-self: start; margin: 36px 0 0 0 !important; position: relative; z-index: 2; }
   html body #page-acasa .r39-scn > .r39-s2 {
-    grid-column: 3; grid-row: 2; justify-self: start; margin: 0 0 0 -36px !important; position: relative; z-index: 2;
+    grid-column: 1; grid-row: 3; justify-self: end; align-self: end; margin: 0 0 84px 0 !important; position: relative; z-index: 2;
     background: #f6efe0; padding: 18px 22px; border-radius: 14px; box-shadow: 0 24px 40px -26px rgba(43, 30, 22, .55);
   }
+  /* dreapta: „Știai că…?” */
   html body #page-acasa .r39-scn > aside.r9-note { display: contents !important; }
-  html body #page-acasa .r39-scn > aside.r9-note > .r9n-tag { grid-column: 1 / -1; grid-row: 3; justify-self: center; margin: 44px 0 0 !important; }
-  html body #page-acasa .r39-scn > aside.r9-note > .r9n-text { grid-column: 1 / -1; grid-row: 4; justify-self: center; max-width: 72ch !important; margin: 10px 0 0 !important; text-align: center; }
-  html body #page-acasa .r39-scn > aside.r9-note > .r9n-src { grid-column: 1 / -1; grid-row: 5; justify-self: center; margin: 10px 0 0 !important; }
+  html body #page-acasa .r39-scn > aside.r9-note > .r9n-tag { grid-column: 2; grid-row: 1; align-self: end; margin: 0 !important; }
+  html body #page-acasa .r39-scn > aside.r9-note > .r9n-text { grid-column: 2; grid-row: 2; max-width: 52ch !important; margin: 12px 0 0 !important; text-align: left; }
+  html body #page-acasa .r39-scn > aside.r9-note > .r9n-src { grid-column: 2; grid-row: 3; align-self: start; margin: 12px 0 0 !important; }
 }
 @media (max-width: 1023px) {
   html body #page-acasa .gold-context.r39-scn { display: grid !important; grid-template-columns: 1fr 1fr; gap: 18px 14px !important; }
@@ -17839,26 +17838,50 @@ html body #page-acasa .gold-context.r39-scn .r39-moved { display: none !importan
   html body #page-acasa .r39-scn > aside.r9-note { order: 3; }
 }
 
-/* ================= C. episodul (476 și după) ================= */
+/* ================= C. episodul (476 și după): Delacroix în dreapta, stins spre text; textul în stânga ================= */
 @media (min-width: 1024px) {
   html body #page-acasa .sr-row.r39-ep {
-    display: grid !important; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr) !important; grid-template-rows: auto auto !important;
-    column-gap: 72px !important; row-gap: 40px !important; align-items: start !important;
+    --X: calc((100vw - 100%) / 2 - 8px);
+    position: relative; isolation: isolate; min-height: 680px;
+    width: calc(100% + var(--X)) !important; max-width: none !important; margin-right: calc(-1 * var(--X)) !important; margin-left: 0 !important;
+    display: grid !important; grid-template-columns: minmax(0, 560px) minmax(0, 1fr) !important; grid-template-rows: auto auto 1fr !important;
+    column-gap: 56px !important; row-gap: 32px !important; align-items: start !important; padding: 64px 0 !important;
   }
   html body #page-acasa .r39-ep > .sr-text { display: contents !important; }
-  html body #page-acasa .r39-ep > .sr-text > h3 { grid-column: 1 !important; grid-row: 1 !important; margin: 0 !important; font-size: clamp(40px, 4.2vw, 60px) !important; line-height: 1.04 !important; }
-  html body #page-acasa .r39-ep > .sr-text > :not(h3) { grid-column: 2 !important; grid-row: 1 !important; margin: 6px 0 0 !important; max-width: none !important; }
+  html body #page-acasa #sec-personalitati .r39-ep > .sr-text > h3.sub-title { grid-column: 1 !important; grid-row: 1 !important; margin: 0 !important; font-size: clamp(40px, 4.2vw, 60px) !important; line-height: 1.04 !important; }
+  html body #page-acasa .r39-ep > .sr-text > :not(h3) { grid-column: 1 !important; grid-row: 2 !important; margin: 0 !important; max-width: none !important; }
+  html body #page-acasa .r39-ep > .sr-text > aside.r9-note { grid-column: 1 !important; grid-row: 3 !important; position: static !important; float: none !important; width: auto !important; max-width: none !important; margin: 8px 0 0 !important; transform: none !important; inset: auto !important; }
+  html body #page-acasa #sec-personalitati .r39-ep .cascade { display: grid !important; grid-template-columns: 1fr 1fr; column-gap: 32px; row-gap: 22px; padding: 0 !important; }
+  /* fotografia acoperă rândul și se stinge spre stânga, sub text */
   html body #page-acasa .r39-ep > .sr-media {
-    grid-column: 1 / -1 !important; grid-row: 2 !important; position: relative !important; top: auto !important; margin: 0 !important; max-width: none !important; width: auto !important;
+    position: absolute !important; inset: 0 !important; height: auto !important; align-self: stretch !important; justify-self: stretch !important;
+    z-index: -1; margin: 0 !important; grid-area: auto !important; width: auto !important; max-width: none !important;
+    -webkit-mask-image: linear-gradient(270deg, #000 0, #000 32%, rgba(0, 0, 0, .35) 48%, transparent 58%), linear-gradient(180deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(270deg, #000 0, #000 32%, rgba(0, 0, 0, .35) 48%, transparent 58%), linear-gradient(180deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+    mask-composite: intersect;
   }
+  html body #page-acasa .r39-ep > .sr-media .sr-fig { position: absolute !important; inset: 0 !important; height: auto !important; margin: 0 !important; }
+  html body #page-acasa .r39-ep > .sr-media .sr-fig::after {
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(0deg, rgba(30, 19, 10, .6) 0, rgba(30, 19, 10, 0) 24%);
+  }
+  html body #page-acasa .r39-ep > .sr-media img {
+    position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-height: none !important; aspect-ratio: auto !important;
+    object-fit: cover !important; object-position: 70% 40% !important; border-radius: 0 !important; box-shadow: none !important; border: 0 !important; padding: 0 !important;
+  }
+  html body #page-acasa .r39-ep > .sr-media figcaption {
+    position: absolute !important; right: calc((100vw - 1120px) / 2 - 8px) !important; bottom: 28px !important; left: auto !important; top: auto !important; z-index: 2; margin: 0 !important; max-width: min(40%, 480px) !important;
+    color: #f1e6cf !important; text-shadow: 0 1px 8px rgba(20, 12, 6, .6); text-align: right;
+  }
+  html body #page-acasa .r39-ep > .sr-media figcaption :is(b, i, em) { color: #fff6e4 !important; }
 }
-html body #page-acasa .r39-ep > .sr-media { position: relative !important; top: auto !important; }
-html body #page-acasa .r39-ep > .sr-media .sr-fig { margin: 0 !important; }
-html body #page-acasa .r39-ep > .sr-media img {
-  display: block; width: 100% !important; max-width: none !important; height: auto !important; max-height: 62vh !important; object-fit: cover !important;
-  border-radius: 22px !important; border: 0 !important; padding: 0 !important; box-shadow: 0 36px 60px -38px rgba(43, 30, 22, .7) !important;
+html body #page-acasa .r39-ep .cascade li.cs-step { margin: 0 !important; padding-left: 0 !important; max-width: none !important; width: auto !important; }
+@media (max-width: 1023px) {
+  html body #page-acasa .r39-ep > .sr-media { position: relative !important; top: auto !important; }
+  html body #page-acasa .r39-ep > .sr-media img { display: block; width: 100% !important; height: auto !important; border-radius: 18px !important; }
+  html body #page-acasa .r39-ep > .sr-media figcaption { margin: 12px 0 0 !important; }
 }
-html body #page-acasa .r39-ep > .sr-media figcaption { margin: 14px 0 0 !important; max-width: 80ch; }
 
 /* ================= D. vitrina ovală (mitul înlocuirii) ================= */
 @media (min-width: 1024px) {
@@ -17894,10 +17917,6 @@ html body #page-acasa .r39-ov > .r10-band-img figcaption { margin: 16px 0 0 !imp
 }
 
 /* C: consecințele ca un context scurt, pe două coloane, fără scara în trepte; titlul mare */
-@media (min-width: 1024px) {
-  html body #page-acasa #sec-personalitati .r39-ep > .sr-text > h3.sub-title { font-size: clamp(40px, 4.2vw, 60px) !important; line-height: 1.04 !important; }
-  html body #page-acasa #sec-personalitati .r39-ep .cascade { display: grid !important; grid-template-columns: 1fr 1fr; column-gap: 40px; row-gap: 22px; padding: 0 !important; }
-}
 html body #page-acasa #sec-personalitati .r39-ep .cascade li.cs-step { margin: 0 !important; padding-left: 0 !important; max-width: none !important; width: auto !important; }
 html body #page-acasa #sec-personalitati .r39-ep .cascade li.cs-step > p { max-width: none !important; }
 html body #page-acasa #sec-personalitati .r39-ep .cascade li.cs-step :is(p) { margin: 0 !important; }
@@ -17920,7 +17939,7 @@ html body #page-acasa .r10-band.r39-ov { background: none !important; box-shadow
     s.appendChild(el('b', 'r39-num', num)); s.appendChild(el('span', 'r39-lab', label));
     return s;
   }
-  var done = {};
+  var done = {}, waitNote = 0;
   function A() {
     var row = Array.prototype.find.call(document.querySelectorAll('#sec-personalitati .sr-row'), function (r) { return /Pietroasa/.test(r.textContent) && r.querySelector('h3'); });
     if (!row) return false; row.classList.add('r39-vit'); return true;
@@ -17939,6 +17958,9 @@ html body #page-acasa .r10-band.r39-ov { background: none !important; box-shadow
   }
   function C() {
     var row = document.querySelector('#sec-personalitati .sr-row.ux-sticky-row'); if (!row) return false;
+    var note = row.querySelector('.sr-media > aside.r9-note'), text = row.querySelector('.sr-text');
+    if (!note && !row.querySelector('.sr-text > aside.r9-note') && ++waitNote < 20) return false;   // nota se adaugă puțin mai târziu
+    if (note && text) text.appendChild(note);   // nota „Attila a intrat în legendă” trece în coloana de text
     row.classList.add('r39-ep'); return true;
   }
   function D() {
