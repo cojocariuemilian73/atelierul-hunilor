@@ -12,7 +12,7 @@
     s.appendChild(el('b', 'r39-num', num)); s.appendChild(el('span', 'r39-lab', label));
     return s;
   }
-  var done = {};
+  var done = {}, waitNote = 0;
   function A() {
     var row = Array.prototype.find.call(document.querySelectorAll('#sec-personalitati .sr-row'), function (r) { return /Pietroasa/.test(r.textContent) && r.querySelector('h3'); });
     if (!row) return false; row.classList.add('r39-vit'); return true;
@@ -31,6 +31,9 @@
   }
   function C() {
     var row = document.querySelector('#sec-personalitati .sr-row.ux-sticky-row'); if (!row) return false;
+    var note = row.querySelector('.sr-media > aside.r9-note'), text = row.querySelector('.sr-text');
+    if (!note && !row.querySelector('.sr-text > aside.r9-note') && ++waitNote < 20) return false;   // nota se adaugă puțin mai târziu
+    if (note && text) text.appendChild(note);   // nota „Attila a intrat în legendă” trece în coloana de text
     row.classList.add('r39-ep'); return true;
   }
   function D() {
