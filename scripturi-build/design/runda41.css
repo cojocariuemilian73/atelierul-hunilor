@@ -1,0 +1,24 @@
+/* Runda 41: jocul izvoarelor. Prefix: r41-.
+   1. Imaginea sursei alese: fără butonul „Mărește / Micșorează” și fără caseta de fundal din jur (lupa la hover rămâne).
+   2. „Cum se joacă”: butonul „Am înțeles / Mai departe” se vede clar (antracit pe pergament). */
+
+/* ---------- 1 ---------- */
+html body #mod-atelier .md-zbtn { display: none !important; }
+html body #mod-atelier #md-zoom.md-zoom, html body #mod-atelier #md-zoom.md-zoom.zoomed {
+  background: none !important; padding: 0 !important; min-height: 0 !important; box-shadow: none !important; border: 0 !important;
+  max-height: none !important; overflow: hidden !important; display: block !important; height: auto !important; align-self: start !important;
+}
+html body #mod-atelier #md-zoom.md-zoom img, html body #mod-atelier #md-zoom.md-zoom.zoomed img {
+  width: 100% !important; max-width: 100% !important; height: auto !important; border-radius: 6px !important;
+}
+
+/* ---------- 2 ---------- */
+html body #mod-atelier #md-help-next {
+  background: #221911 !important; color: #f6ecd8 !important; border: 0 !important; box-shadow: 0 14px 24px -16px rgba(30, 19, 10, .7) !important;
+  transition: scale 220ms cubic-bezier(.22, 1, .36, 1), background-color 200ms ease !important;
+}
+html body #mod-atelier #md-help-next:hover { background: #3a2a1e !important; }
+html body #mod-atelier #md-help-next:focus-visible { outline: 2px solid #9a3f24 !important; outline-offset: 3px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html body #mod-atelier #md-help-next:is(:hover, :focus-visible) { scale: 1.04; }
+}
