@@ -1900,5 +1900,22 @@ html body #page-acasa #acasa .hero-img { animation: none !important; scale: 1 !i
 
 <script id="runda39-js" src="assets/js/6deaa264c4d1.js"></script>
 <!-- runda39:end -->
+<!-- runda40:start -->
+<style id="runda40-css">
+/* Runda 40: jocul cu izvoarele, întrebarea „Ce fel de sursă e?”. Prefix: r40-.
+   Răspunsurile fără bara subțire din stânga; la hover (și la focus din tastatură) răspunsul se mărește puțin. */
+html body #mod-atelier .md-cls button::before { content: none !important; display: none !important; }
+html body #mod-atelier .md-cls button { padding-left: 16px !important; transition: scale 220ms cubic-bezier(.22, 1, .36, 1), background-color 200ms ease, box-shadow 200ms ease !important; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html body #mod-atelier .md-cls button:is(:hover, :focus-visible) { scale: 1.04; position: relative; z-index: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body #mod-atelier .md-cls button { transition: none !important; }
+}
+</style>
+<script id="runda40-js">
+/* Runda 40: doar CSS (vezi runda40.css). */
+</script>
+<!-- runda40:end -->
 </body>
 </html>
