@@ -1,0 +1,107 @@
+/* Runda 42: doar telefon și tabletă îngustă. Pe calculator (≥ 861 px) nu se schimbă nimic. Prefix: r42-. */
+
+/* ---------- 1. nimic peste text ---------- */
+@media (max-width: 860px) {
+  /* „Originile hunilor”: pata de teracotă se ancora de antetul capitolului și acoperea titlul;
+     acum stă în cutia imaginii, în spatele cercului */
+  html body #page-acasa .r11-mission > .sr-media { position: relative !important; top: auto !important; }
+  /* „Viața nomadă și arta războiului”: imaginile erau coborâte cu top: 78px (regula de desktop) și intrau peste titlu */
+  html body #page-acasa .sr-row > .sr-media { top: auto !important; }
+  html body #page-acasa .r11-tour > .sr-media::before { top: 0; }
+}
+@media (max-width: 768px) {
+  /* anii mari, doar contur, din fișele personalităților („453”) cădeau peste lista de fapte */
+  html body #page-acasa .r12-ghost { display: none !important; }
+}
+
+/* ---------- 2. notele: cifre mici, ridicate, fără să mărească rândul ---------- */
+@media (max-width: 768px) {
+  html body #page-acasa sup.fn {
+    vertical-align: super !important; font-size: .72em !important; line-height: 0 !important;
+    position: relative; top: 0 !important;
+  }
+}
+
+/* ---------- 2b. nota de subsol și definiția din glosar: fișă opacă jos pe ecran, nu bulă întunecată peste paragrafe ---------- */
+@media (max-width: 768px) {
+  html body .fn-tip, html body .gl-tip {
+    position: fixed !important; left: 12px !important; right: 12px !important; top: auto !important;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+    width: auto !important; max-width: none !important; max-height: 45vh; overflow: auto; box-sizing: border-box;
+    z-index: 300 !important; padding: 14px 52px 14px 16px !important; border-radius: 6px !important;
+    background: #f6efe2 !important; color: #2b1e16 !important; opacity: 1 !important;
+    border: 1px solid #d9c9a8 !important; border-left: 4px solid #912c26 !important;
+    box-shadow: 0 -8px 30px -12px rgba(43, 30, 22, .5) !important;
+    font: 400 15.5px/1.55 'Source Sans 3', system-ui, sans-serif !important;
+  }
+  html body .fn-tip .fn-num { color: #912c26 !important; }
+  html body .gl-tip b { color: #7a2a1c !important; font: 600 17px/1.3 'EB Garamond', Georgia, serif !important; }
+  html body .fn-tip a, html body .gl-tip a { color: #7a2a1c !important; }
+  html body .gl-tip::before { display: none !important; }
+  /* semnul de închidere: atingerea oriunde (și pe fișă) o închide */
+  html body .fn-tip::after, html body .gl-tip::after {
+    content: "×" !important; position: absolute !important; top: 4px !important; right: 4px !important; left: auto !important; bottom: auto !important;
+    width: 44px !important; height: 44px !important; display: grid !important; place-items: center; border: 0 !important; background: none !important;
+    transform: none !important; font: 400 26px/1 'Source Sans 3', system-ui, sans-serif !important; color: #5a4636 !important;
+  }
+  html body .gl-tip[hidden] { display: none !important; }
+}
+
+/* ---------- 3. punctele roșii de pe fotografii ---------- */
+@media (max-width: 768px) {
+  /* zona de atingere rămâne 44 px; punctul vizibil e mai mare, cu „+” și un puls discret */
+  html body .photo-point { width: 44px !important; height: 44px !important; }
+  html body .photo-point::after {
+    width: 22px; height: 22px; box-sizing: border-box; border-width: 2px;
+    background: #912c26;
+    box-shadow: 0 0 0 1px #541911, 0 2px 6px rgba(0, 0, 0, .45);
+    content: "+"; display: grid; place-items: center;
+    font: 700 16px/1 'Source Sans 3', system-ui, sans-serif; color: #fff4de;
+  }
+  html body .photo-point[aria-expanded="true"]::after { content: "−"; background: #b33e31; }
+  html body .photo-point.r2-on { transform: none !important; }
+  html body .photo-point:hover { transform: none !important; }
+
+  /* fereastra plutitoare de pe calculator nu se mai folosește pe telefon: descrierea apare sub fotografie */
+  html body .r2-tip { display: none !important; }
+
+  html body .photo-hint.r42-hint {
+    display: flex !important; align-items: center; gap: 8px; margin: 10px 0 0 !important;
+    font: 600 14px/1.35 'Source Sans 3', system-ui, sans-serif; color: #6b3a22;
+  }
+  html body .photo-hint.r42-hint::before {
+    content: "+"; flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%;
+    border: 2px solid #fff4de; box-sizing: border-box; background: #912c26; box-shadow: 0 0 0 1px #541911;
+    font: 700 14px/1 'Source Sans 3', system-ui, sans-serif; color: #fff4de;
+  }
+
+  html body .r42-detail {
+    position: relative; margin: 12px 0 0; padding: 14px 52px 14px 16px; border-radius: 6px;
+    background: #f6efe2; color: #2b1e16; border: 1px solid #d9c9a8; border-left: 4px solid #912c26;
+    box-shadow: 0 10px 24px -18px rgba(43, 30, 22, .6); text-align: left;
+  }
+  html body .r42-detail[hidden] { display: none !important; }
+  html body .r42-detail b { display: block; margin: 0 0 4px; font: 600 17px/1.3 'EB Garamond', Georgia, serif; color: #7a2a1c; }
+  html body .r42-detail .r42-txt { margin: 0 !important; font: 400 15.5px/1.55 'Source Sans 3', system-ui, sans-serif !important; color: #2b1e16 !important; }
+  html body .r42-detail .r42-close {
+    position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
+    background: transparent; color: #5a4636; font: 400 26px/1 'Source Sans 3', system-ui, sans-serif; cursor: pointer;
+    display: grid; place-items: center;
+  }
+  html body .r42-detail .r42-close:focus-visible { outline: 2px solid #912c26; outline-offset: -6px; }
+  /* imaginile cu puncte nu se mai deschid pe tot ecranul la atingere: atingerea arată punctele */
+  html body .photo-points > img { cursor: default; }
+}
+
+@media (max-width: 768px) and (prefers-reduced-motion: no-preference) {
+  html body .photo-point::after { animation: r42-pulse 2.4s ease-out infinite; }
+  html body .photo-point[aria-expanded="true"]::after { animation: none; }
+  html body .photo-points.r42-flash .photo-point::after { animation: r42-flash .5s ease-out 2; }
+  html body .r42-detail.r42-in { animation: r42-in .22s cubic-bezier(.22, 1, .36, 1) both; }
+  @keyframes r42-pulse {
+    0% { box-shadow: 0 0 0 1px #541911, 0 2px 6px rgba(0, 0, 0, .45), 0 0 0 0 rgba(255, 244, 222, .75); }
+    70%, 100% { box-shadow: 0 0 0 1px #541911, 0 2px 6px rgba(0, 0, 0, .45), 0 0 0 10px rgba(255, 244, 222, 0); }
+  }
+  @keyframes r42-flash { 50% { transform: scale(1.3); } }
+  @keyframes r42-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+}

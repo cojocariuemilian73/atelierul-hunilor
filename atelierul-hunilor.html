@@ -18032,5 +18032,263 @@ html body #mod-atelier #md-help-next:focus-visible { outline: 2px solid #9a3f24 
 /* Runda 41: doar CSS (vezi runda41.css). */
 </script>
 <!-- runda41:end -->
+<!-- runda42:start -->
+<style id="runda42-css">
+/* Runda 42: doar telefon și tabletă îngustă. Pe calculator (≥ 861 px) nu se schimbă nimic. Prefix: r42-. */
+
+/* ---------- 1. nimic peste text ---------- */
+@media (max-width: 860px) {
+  /* „Originile hunilor”: pata de teracotă se ancora de antetul capitolului și acoperea titlul;
+     acum stă în cutia imaginii, în spatele cercului */
+  html body #page-acasa .r11-mission > .sr-media { position: relative !important; top: auto !important; }
+  /* „Viața nomadă și arta războiului”: imaginile erau coborâte cu top: 78px (regula de desktop) și intrau peste titlu */
+  html body #page-acasa .sr-row > .sr-media { top: auto !important; }
+  html body #page-acasa .r11-tour > .sr-media::before { top: 0; }
+}
+@media (max-width: 768px) {
+  /* anii mari, doar contur, din fișele personalităților („453”) cădeau peste lista de fapte */
+  html body #page-acasa .r12-ghost { display: none !important; }
+}
+
+/* ---------- 2. notele: cifre mici, ridicate, fără să mărească rândul ---------- */
+@media (max-width: 768px) {
+  html body #page-acasa sup.fn {
+    vertical-align: super !important; font-size: .72em !important; line-height: 0 !important;
+    position: relative; top: 0 !important;
+  }
+}
+
+/* ---------- 2b. nota de subsol și definiția din glosar: fișă opacă jos pe ecran, nu bulă întunecată peste paragrafe ---------- */
+@media (max-width: 768px) {
+  html body .fn-tip, html body .gl-tip {
+    position: fixed !important; left: 12px !important; right: 12px !important; top: auto !important;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+    width: auto !important; max-width: none !important; max-height: 45vh; overflow: auto; box-sizing: border-box;
+    z-index: 300 !important; padding: 14px 52px 14px 16px !important; border-radius: 6px !important;
+    background: #f6efe2 !important; color: #2b1e16 !important; opacity: 1 !important;
+    border: 1px solid #d9c9a8 !important; border-left: 4px solid #912c26 !important;
+    box-shadow: 0 -8px 30px -12px rgba(43, 30, 22, .5) !important;
+    font: 400 15.5px/1.55 'Source Sans 3', system-ui, sans-serif !important;
+  }
+  html body .fn-tip .fn-num { color: #912c26 !important; }
+  html body .gl-tip b { color: #7a2a1c !important; font: 600 17px/1.3 'EB Garamond', Georgia, serif !important; }
+  html body .fn-tip a, html body .gl-tip a { color: #7a2a1c !important; }
+  html body .gl-tip::before { display: none !important; }
+  /* semnul de închidere: atingerea oriunde (și pe fișă) o închide */
+  html body .fn-tip::after, html body .gl-tip::after {
+    content: "×" !important; position: absolute !important; top: 4px !important; right: 4px !important; left: auto !important; bottom: auto !important;
+    width: 44px !important; height: 44px !important; display: grid !important; place-items: center; border: 0 !important; background: none !important;
+    transform: none !important; font: 400 26px/1 'Source Sans 3', system-ui, sans-serif !important; color: #5a4636 !important;
+  }
+  html body .gl-tip[hidden] { display: none !important; }
+}
+
+/* ---------- 3. punctele roșii de pe fotografii ---------- */
+@media (max-width: 768px) {
+  /* zona de atingere rămâne 44 px; punctul vizibil e mai mare, cu „+” și un puls discret */
+  html body .photo-point { width: 44px !important; height: 44px !important; }
+  html body .photo-point::after {
+    width: 22px; height: 22px; box-sizing: border-box; border-width: 2px;
+    background: #912c26;
+    box-shadow: 0 0 0 1px #541911, 0 2px 6px rgba(0, 0, 0, .45);
+    content: "+"; display: grid; place-items: center;
+    font: 700 16px/1 'Source Sans 3', system-ui, sans-serif; color: #fff4de;
+  }
+  html body .photo-point[aria-expanded="true"]::after { content: "−"; background: #b33e31; }
+  html body .photo-point.r2-on { transform: none !important; }
+  html body .photo-point:hover { transform: none !important; }
+
+  /* fereastra plutitoare de pe calculator nu se mai folosește pe telefon: descrierea apare sub fotografie */
+  html body .r2-tip { display: none !important; }
+
+  html body .photo-hint.r42-hint {
+    display: flex !important; align-items: center; gap: 8px; margin: 10px 0 0 !important;
+    font: 600 14px/1.35 'Source Sans 3', system-ui, sans-serif; color: #6b3a22;
+  }
+  html body .photo-hint.r42-hint::before {
+    content: "+"; flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%;
+    border: 2px solid #fff4de; box-sizing: border-box; background: #912c26; box-shadow: 0 0 0 1px #541911;
+    font: 700 14px/1 'Source Sans 3', system-ui, sans-serif; color: #fff4de;
+  }
+
+  html body .r42-detail {
+    position: relative; margin: 12px 0 0; padding: 14px 52px 14px 16px; border-radius: 6px;
+    background: #f6efe2; color: #2b1e16; border: 1px solid #d9c9a8; border-left: 4px solid #912c26;
+    box-shadow: 0 10px 24px -18px rgba(43, 30, 22, .6); text-align: left;
+  }
+  html body .r42-detail[hidden] { display: none !important; }
+  html body .r42-detail b { display: block; margin: 0 0 4px; font: 600 17px/1.3 'EB Garamond', Georgia, serif; color: #7a2a1c; }
+  html body .r42-detail .r42-txt { margin: 0 !important; font: 400 15.5px/1.55 'Source Sans 3', system-ui, sans-serif !important; color: #2b1e16 !important; }
+  html body .r42-detail .r42-close {
+    position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
+    background: transparent; color: #5a4636; font: 400 26px/1 'Source Sans 3', system-ui, sans-serif; cursor: pointer;
+    display: grid; place-items: center;
+  }
+  html body .r42-detail .r42-close:focus-visible { outline: 2px solid #912c26; outline-offset: -6px; }
+  /* imaginile cu puncte nu se mai deschid pe tot ecranul la atingere: atingerea arată punctele */
+  html body .photo-points > img { cursor: default; }
+}
+
+@media (max-width: 768px) and (prefers-reduced-motion: no-preference) {
+  html body .photo-point::after { animation: r42-pulse 2.4s ease-out infinite; }
+  html body .photo-point[aria-expanded="true"]::after { animation: none; }
+  html body .photo-points.r42-flash .photo-point::after { animation: r42-flash .5s ease-out 2; }
+  html body .r42-detail.r42-in { animation: r42-in .22s cubic-bezier(.22, 1, .36, 1) both; }
+  @keyframes r42-pulse {
+    0% { box-shadow: 0 0 0 1px #541911, 0 2px 6px rgba(0, 0, 0, .45), 0 0 0 0 rgba(255, 244, 222, .75); }
+    70%, 100% { box-shadow: 0 0 0 1px #541911, 0 2px 6px rgba(0, 0, 0, .45), 0 0 0 10px rgba(255, 244, 222, 0); }
+  }
+  @keyframes r42-flash { 50% { transform: scale(1.3); } }
+  @keyframes r42-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+}
+</style>
+<script id="runda42-js">
+/* Runda 42: punctele roșii de pe fotografii, pe telefon (≤ 768 px).
+   Pe calculator rămâne descrierea plutitoare din runda 2; pe telefon descrierea apare sub fotografie,
+   cu buton de închidere, iar atingerea pozei (în afara punctelor) nu mai deschide modul pe tot ecranul. */
+(function () {
+  var mq = window.matchMedia('(max-width: 768px)');
+  var open = null; // { point, panel }
+  var uid = 0;
+
+  // pe calculator pagina rămâne neatinsă: descrierile și indiciile există în DOM doar pe telefon
+  function unprepare() {
+    Array.prototype.forEach.call(document.querySelectorAll('.r42-detail, .photo-hint.r42-made'), function (n) { n.remove(); });
+    Array.prototype.forEach.call(document.querySelectorAll('.photo-hint.r42-hint'), function (n) { n.classList.remove('r42-hint'); });
+    Array.prototype.forEach.call(document.querySelectorAll('.photo-points[data-r42]'), function (b) { delete b.dataset.r42; });
+    Array.prototype.forEach.call(document.querySelectorAll('.photo-point[aria-controls^="r42-"]'), function (p) {
+      p.removeAttribute('aria-controls'); p.removeAttribute('aria-expanded');
+    });
+  }
+
+  function prepare() {
+    if (!mq.matches) return;
+    Array.prototype.forEach.call(document.querySelectorAll('.photo-points'), function (box) {
+      if (box.dataset.r42) return;
+      box.dataset.r42 = '1';
+      var fig = box.parentElement;
+      var panel = document.createElement('div');
+      panel.className = 'r42-detail';
+      panel.id = 'r42-detail-' + (++uid);
+      panel.hidden = true;
+      panel.setAttribute('role', 'region');
+      panel.setAttribute('aria-live', 'polite');
+      panel.innerHTML = '<b></b><div class="r42-txt"></div><button type="button" class="r42-close" aria-label="Închide descrierea">×</button>';
+      box.insertAdjacentElement('afterend', panel);
+      var hint = fig.querySelector('.photo-hint');
+      if (!hint) {
+        hint = document.createElement('span');
+        hint.className = 'photo-hint r42-made';
+        hint.textContent = 'Atinge punctele roșii pentru detalii.';
+        panel.insertAdjacentElement('afterend', hint);
+      }
+      hint.classList.add('r42-hint');
+      Array.prototype.forEach.call(box.querySelectorAll('.photo-point'), function (p) {
+        p.setAttribute('aria-controls', panel.id);
+        p.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  function close(focusPoint) {
+    if (!open) return;
+    var o = open; open = null;
+    o.panel.hidden = true;
+    o.panel.classList.remove('r42-in');
+    o.point.setAttribute('aria-expanded', 'false');
+    o.point.classList.remove('r2-on');
+    if (focusPoint) o.point.focus({ preventScroll: true });
+  }
+
+  function show(p) {
+    var box = p.closest('.photo-points');
+    if (!box) return;
+    if (!box.dataset.r42) prepare();
+    var panel = document.getElementById(p.getAttribute('aria-controls'));
+    if (!panel) return;
+    if (open && open.point === p) { close(); return; }
+    close();
+    panel.querySelector('b').textContent = p.dataset.title || p.getAttribute('aria-label') || '';
+    panel.querySelector('.r42-txt').textContent = p.dataset.detail || '';
+    panel.hidden = false;
+    fit(panel);
+    panel.classList.remove('r42-in'); void panel.offsetWidth; panel.classList.add('r42-in');
+    p.setAttribute('aria-expanded', 'true');
+    open = { point: p, panel: panel };
+    // descrierea trebuie să se vadă: dacă iese sub marginea ecranului, derulează doar cât e nevoie
+    var r = panel.getBoundingClientRect();
+    if (r.bottom > innerHeight - 16) window.scrollBy({ top: r.bottom - innerHeight + 24, behavior: 'smooth' });
+  }
+
+  // descrierea ocupă tot rândul: în fișele cu grilă (poză mică + legendă) trece sub amândouă,
+  // iar sub pozele înguste se lățește până la coloana textului
+  function fit(panel) {
+    panel.style.gridColumn = ''; panel.style.order = ''; panel.style.marginLeft = ''; panel.style.marginRight = ''; panel.style.width = '';
+    var parent = panel.parentElement, cs = getComputedStyle(parent);
+    if (cs.display.indexOf('grid') !== -1 && cs.gridTemplateColumns.split(' ').length > 1) {
+      panel.style.gridColumn = '1 / -1'; panel.style.order = '2';
+    }
+    var col = panel.closest('.main-col') || document.querySelector('#page-acasa .main-col');
+    if (!col || panel.offsetWidth >= 280) return;
+    var c = col.getBoundingClientRect(), p = parent.getBoundingClientRect();
+    panel.style.width = Math.round(c.width) + 'px';
+    panel.style.marginLeft = Math.round(c.left - p.left) + 'px';
+    panel.style.marginRight = Math.round(p.right - c.right) + 'px';
+  }
+
+  function flash(box) {
+    box.classList.remove('r42-flash'); void box.offsetWidth; box.classList.add('r42-flash');
+    setTimeout(function () { box.classList.remove('r42-flash'); }, 1100);
+  }
+
+  window.addEventListener('click', function (e) {
+    if (!mq.matches || !e.target.closest) return;
+    var p = e.target.closest('.photo-point');
+    if (p) { e.preventDefault(); e.stopPropagation(); show(p); return; }
+    if (e.target.closest('.r42-close')) { e.preventDefault(); close(true); return; }
+    var img = e.target.closest('.photo-points > img');
+    if (img) { e.preventDefault(); e.stopPropagation(); flash(img.parentElement); return; }
+    if (open && !e.target.closest('.r42-detail')) close();
+  }, true);
+
+  // definiția din glosar, pe telefon: atingerea emite întâi „mouseover” (care o deschide) și apoi „click”
+  // (care o închidea la loc), așa că fișa clipea și dispărea. Acum: o atingere deschide, a doua închide,
+  // atingerea în afara termenului (sau pe fișă) închide.
+  var glOn = null, glWasOpen = false;
+  window.addEventListener('pointerdown', function (e) {
+    if (!mq.matches || !e.target.closest) return;
+    var g = e.target.closest('.gl'), tip = document.getElementById('gl-tip');
+    glWasOpen = !!(g && tip && !tip.hidden && glOn === g);
+  }, true);
+  window.addEventListener('click', function (e) {
+    if (!mq.matches || !e.target.closest) return;
+    var tip = document.getElementById('gl-tip');
+    if (!tip) return;
+    var g = e.target.closest('.gl');
+    if (g) {
+      e.stopPropagation();
+      if (glWasOpen) { tip.hidden = true; glOn = null; }
+      else { g.dispatchEvent(new MouseEvent('mouseover', { bubbles: true })); glOn = g; }
+      glWasOpen = false;
+      return;
+    }
+    if (!tip.hidden) { tip.hidden = true; glOn = null; }
+  }, true);
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && open) close(true);
+  });
+
+  function onMq() {
+    close();
+    if (mq.matches) prepare(); else unprepare();
+  }
+  if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq);
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', prepare); else prepare();
+  window.addEventListener('load', prepare);
+})();
+</script>
+<!-- runda42:end -->
 </body>
 </html>
